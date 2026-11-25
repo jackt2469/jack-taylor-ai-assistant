@@ -1,8 +1,10 @@
+
 # Main application file for Jack Taylor AI Career Assistant
-from fastapi import FastAPI, HTTPException
+
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi import FastAPI, HTTPException, Request
+
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
@@ -10,6 +12,7 @@ from slowapi.util import get_remote_address
 from backend.chatbot import ask_jack
 
 app = FastAPI(title="Jack Taylor AI Career Assistant")
+
 # Configure rate limiting
 limiter = Limiter(key_func=get_remote_address)
 
@@ -18,19 +21,26 @@ app.add_exception_handler(
     RateLimitExceeded,
     _rate_limit_exceeded_handler
 )
+
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://purple-plant-03e46ec10.3.azurestaticapps.net"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 class ChatRequest(BaseModel):
     question: str = Field(
         min_length=1,
         max_length=1000
     )
+
 
 @app.get("/health")
 def health_check():
