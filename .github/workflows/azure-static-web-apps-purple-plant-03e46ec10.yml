@@ -14,14 +14,74 @@ jobs:
   build_and_deploy_job:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-${{ github.ref }}
+      # Superseded PR runs are cancelled; main deploys always finish
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     env:
       VITE_API_BASE_URL: https://jack-taylor-ai-api.proudsky-1c3d235c.uksouth.azurecontainerapps.io
+      LIVE_SITE_URL: https://jacktaylor.app
+      REPORT_DIR: frontend/public/reports
     name: Build and Deploy Job
     steps:
       - uses: actions/checkout@v3
         with:
           submodules: true
           lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install test dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Unit tests (offline, blocks deploy on failure)
+        run: pytest
+
+      - name: Restore QE dashboard history from live site
+        run: |
+          mkdir -p "$REPORT_DIR"
+          curl -fsS "$LIVE_SITE_URL/reports/history.json" -o "$REPORT_DIR/history.json" \
+            || echo '[]' > "$REPORT_DIR/history.json"
+
+      - name: LLM behaviour tests (results feed the QE dashboard)
+        id: llm_tests
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_VECTOR_STORE_ID: ${{ secrets.OPENAI_VECTOR_STORE_ID }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+        run: pytest -m llm -p no:warnings -rf
+
+      - name: Fall back to previous report if the run produced none
+        run: |
+          if [ ! -f "$REPORT_DIR/latest.json" ]; then
+            echo "No new report - reusing the live one, marked stale"
+            # Write to a temp file first: bad JSON must never leave an empty
+            # report behind or fail the step and block the deploy
+            if curl -fsS "$LIVE_SITE_URL/reports/latest.json" -o /tmp/latest.json \
+              && jq '.stale = true' /tmp/latest.json > /tmp/stale.json; then
+              mv /tmp/stale.json "$REPORT_DIR/latest.json"
+            else
+              echo "No usable previous report - the dashboard will show 'No report yet'"
+            fi
+          fi
+
+      - name: Upload QE report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qe-report
+          path: frontend/public/reports/
+          if-no-files-found: ignore
+
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1

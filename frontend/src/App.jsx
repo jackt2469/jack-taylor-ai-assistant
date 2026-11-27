@@ -108,7 +108,14 @@ useEffect(() => {
           </button>
         </form>
 
-        
+      <div className="home-links">
+      <a className="blog-link qe-link" href="/qe-dashboard" aria-label="View the QE Dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="qe-link-icon">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+        </svg>
+        <span>QE Dashboard</span>
+      </a>
+
       <a
         className="blog-link"
         href="https://www.linkedin.com/in/jackt24/"
@@ -127,6 +134,7 @@ useEffect(() => {
         </svg>
         {/* <span>LinkedIn</span> */}
       </a>
+      </div>
 
       </section>
     </main>

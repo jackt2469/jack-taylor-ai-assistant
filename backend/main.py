@@ -8,9 +8,20 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-from backend.chatbot import ask_jack
+from contextlib import asynccontextmanager
 
-app = FastAPI(title="Jack Taylor AI Career Assistant")
+from backend.chatbot import ask_jack, check_config
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    # Refuse to start without credentials, so a bad deploy fails its
+    # health checks instead of returning 500 on every chat.
+    check_config()
+    yield
+
+
+app = FastAPI(title="Jack Taylor AI Career Assistant", lifespan=lifespan)
 
 # Configure rate limiting
 limiter = Limiter(key_func=get_remote_address)
