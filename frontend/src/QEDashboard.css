@@ -1,0 +1,462 @@
+/* QE Dashboard - matches the landing page's dark navy / blue glass theme */
+.qe-page {
+  --qe-panel: rgba(10, 20, 38, 0.86);
+  --qe-border: rgba(75, 160, 255, 0.22);
+  --qe-text: #e2eaf5;
+  --qe-muted: #91a9c4;
+  --qe-accent: #63b8ff;
+  --qe-good: #4ade80;
+  --qe-warn: #fbbf24;
+  --qe-bad: #f87171;
+
+  height: 100%;
+  overflow-y: auto;
+  /* Always use the mobile background, whatever the screen size. On a scroll
+     container, "scroll" attachment keeps it fixed while the content scrolls. */
+  background-color: #02040a;
+  background-image:
+    linear-gradient(rgba(2, 4, 12, 0.2), rgba(2, 4, 12, 0.2)),
+    url('/mobile-bg.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  color: var(--qe-text);
+  font-family: 'Inter', sans-serif;
+  padding: 32px 20px 56px;
+}
+
+.qe-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.qe-page h1,
+.qe-page h2,
+.qe-page h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #ffffff;
+}
+
+.qe-header h1 {
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin: 12px 0 6px;
+  text-shadow: 0 0 30px rgba(70, 160, 255, 0.25);
+}
+
+.qe-sub,
+.qe-muted {
+  color: var(--qe-muted);
+}
+
+.qe-sub {
+  margin: 0 0 24px;
+  text-shadow: 0 1px 8px rgba(2, 4, 10, 0.9);
+}
+
+.qe-back {
+  color: var(--qe-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.qe-back:hover {
+  color: #d9edff;
+}
+
+.qe-header-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.qe-blog-link {
+  color: #75bdff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border: 1px solid rgba(75, 160, 255, 0.3);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: rgba(10, 20, 38, 0.6);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.qe-blog-link:hover {
+  color: #d9edff;
+  border-color: rgba(65, 175, 255, 0.75);
+}
+
+.qe-panel {
+  background: var(--qe-panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--qe-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
+}
+
+.qe-banner {
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fde68a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+/* Run metadata strip */
+.qe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.qe-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(10, 20, 38, 0.7);
+  border: 1px solid var(--qe-border);
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+
+.qe-meta span,
+.qe-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--qe-muted);
+}
+
+.qe-meta strong {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+/* Overall + trend */
+.qe-summary {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2.4fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.qe-overall {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.qe-big {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tone-good .qe-big,
+.tone-good > strong { color: var(--qe-good); }
+.tone-warn .qe-big,
+.tone-warn > strong { color: var(--qe-warn); }
+.tone-bad .qe-big,
+.tone-bad > strong { color: var(--qe-bad); }
+
+.qe-trend-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qe-trend {
+  width: 100%;
+  height: auto;
+}
+
+.qe-grid { stroke: rgba(145, 169, 196, 0.18); stroke-width: 1; }
+.qe-axis { fill: var(--qe-muted); font-size: 11px; font-family: 'Inter', sans-serif; }
+.qe-line { fill: none; stroke: var(--qe-accent); stroke-width: 2.5; stroke-linejoin: round; }
+.qe-dot { fill: #0a1426; stroke: var(--qe-accent); stroke-width: 2; }
+
+/* Category cards */
+.qe-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.qe-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  color: var(--qe-text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qe-card:hover,
+.qe-card.active {
+  border-color: rgba(65, 175, 255, 0.75);
+  box-shadow: 0 0 20px rgba(40, 140, 255, 0.15), 0 8px 35px rgba(0, 0, 0, 0.3);
+}
+
+.qe-card > strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-count {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-desc {
+  font-size: 0.8rem;
+  color: var(--qe-muted);
+  line-height: 1.4;
+}
+
+.qe-bar {
+  height: 6px;
+  background: rgba(145, 169, 196, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.qe-bar div {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--qe-muted);
+}
+
+.tone-good .qe-bar div { background: var(--qe-good); }
+.tone-warn .qe-bar div { background: var(--qe-warn); }
+.tone-bad .qe-bar div { background: var(--qe-bad); }
+
+/* Cases table */
+.qe-cases-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.qe-cases-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.qe-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.88rem;
+}
+
+.qe-filters select {
+  background: rgba(2, 4, 10, 0.6);
+  color: var(--qe-text);
+  border: 1px solid var(--qe-border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font: inherit;
+}
+
+.qe-filters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--qe-muted);
+  cursor: pointer;
+}
+
+.qe-table-wrap {
+  overflow-x: auto;
+}
+
+.qe-cases table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.qe-cases th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--qe-muted);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--qe-border);
+}
+
+.qe-cases td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(75, 160, 255, 0.1);
+  vertical-align: top;
+}
+
+.qe-case {
+  cursor: pointer;
+}
+
+.qe-case:hover td,
+.qe-case.open td {
+  background: rgba(99, 184, 255, 0.06);
+}
+
+.qe-expand {
+  all: unset;
+  cursor: pointer;
+  line-height: 1.45;
+}
+
+.qe-expand:focus-visible {
+  outline: 2px solid var(--qe-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.qe-cat {
+  white-space: nowrap;
+  color: var(--qe-muted);
+}
+
+.qe-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.qe-badge.pass {
+  color: var(--qe-good);
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.qe-badge.fail {
+  color: var(--qe-bad);
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.qe-detail td {
+  background: rgba(2, 4, 10, 0.45);
+}
+
+.qe-detail-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+
+.qe-detail h4 {
+  margin: 4px 0 8px;
+  font-size: 0.9rem;
+}
+
+.qe-answer {
+  line-height: 1.6;
+  font-size: 0.88rem;
+}
+
+.qe-answer p {
+  margin: 0 0 10px;
+}
+
+.qe-failures {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  color: #fecaca;
+  font-size: 0.85rem;
+  word-break: break-word;
+}
+
+.qe-ok {
+  color: var(--qe-good);
+  margin: 0 0 12px;
+}
+
+.qe-sources {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+}
+
+.qe-sources span {
+  color: var(--qe-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-page code {
+  font-size: 0.82em;
+  color: #bfe0ff;
+}
+
+.qe-id {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .qe-summary,
+  .qe-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .qe-page {
+    padding: 22px 16px 40px;
+  }
+
+  .qe-header h1 {
+    font-size: 2rem;
+  }
+
+  .qe-big {
+    font-size: 2.6rem;
+  }
+
+  .qe-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .qe-card {
+    padding: 14px;
+  }
+
+  .qe-card > strong {
+    font-size: 1.6rem;
+  }
+
+  .qe-desc {
+    display: none;
+  }
+}

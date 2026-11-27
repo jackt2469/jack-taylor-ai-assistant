@@ -1,0 +1,14 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/reports/*", "/assets/*", "/blog/*", "/*.{png,jpg,svg,ico,json}"]
+  },
+  "routes": [
+    {
+      "route": "/reports/*",
+      "headers": {
+        "cache-control": "no-cache"
+      }
+    }
+  ]
+}
