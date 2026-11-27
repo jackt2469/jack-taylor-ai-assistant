@@ -11,8 +11,9 @@
 
   height: 100%;
   overflow-y: auto;
-  /* Always use the mobile background, whatever the screen size. On a scroll
-     container, "scroll" attachment keeps it fixed while the content scrolls. */
+  /* Mobile starfield on phones; a matching high-res wide version (below) on
+     larger screens. On a scroll container, "scroll" attachment keeps it fixed
+     while the content scrolls. */
   background-color: #02040a;
   background-image:
     linear-gradient(rgba(2, 4, 12, 0.2), rgba(2, 4, 12, 0.2)),
@@ -458,5 +459,13 @@
 
   .qe-desc {
     display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .qe-page {
+    background-image:
+      linear-gradient(rgba(2, 4, 12, 0.2), rgba(2, 4, 12, 0.2)),
+      url('/desktop-bg.jpg');
   }
 }

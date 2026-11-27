@@ -1,4 +1,4 @@
-/* Development blog - same theme and background as the QE Dashboard */
+/* Development blog - same theme and backgrounds as the QE Dashboard */
 .blog-page {
   --blog-text: #dce6f2;
   --blog-muted: #91a9c4;
@@ -315,5 +315,13 @@
   .blog-timeline li {
     grid-template-columns: 1fr;
     gap: 2px;
+  }
+}
+
+@media (min-width: 769px) {
+  .blog-page {
+    background-image:
+      linear-gradient(rgba(2, 4, 12, 0.2), rgba(2, 4, 12, 0.2)),
+      url('/desktop-bg.jpg');
   }
 }
