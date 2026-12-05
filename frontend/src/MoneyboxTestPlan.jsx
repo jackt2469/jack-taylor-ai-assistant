@@ -143,7 +143,24 @@ function MoneyboxTestPlan() {
 
           <Example>
             <Heading id="prospective-example" level={3} />
-            <Placeholder>Example Mapping video</Placeholder>
+            <figure className="tp-media tp-video">
+              <video controls playsInline preload="metadata" poster="/example-mapping-poster.jpg">
+                <source src="/example-mapping.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Example Mapping video</figcaption>
+            </figure>
+            <figure className="tp-media">
+              <a href="/example-mapping-session.jpg" target="_blank" rel="noreferrer">
+                <img
+                  src="/example-mapping-session.jpg"
+                  alt="Example Mapping wall for the story 'As a customer, I want to add money to my Moneybox account': a row of orange rule cards, green example cards beneath each rule, and pink question cards."
+                  loading="lazy"
+                  width="1600"
+                  height="1200"
+                />
+              </a>
+              <figcaption>Example Mapping session</figcaption>
+            </figure>
             <Placeholder>User Stories (BDD AC)</Placeholder>
             <Placeholder>Product Coverage Outline (PCO)</Placeholder>
             <Placeholder>Risk Assessment table</Placeholder>
