@@ -73,12 +73,10 @@ function MoneyboxTestPlan() {
     <main className="blog-page mb-page">
       <nav className="blog-nav">
         <a href="/">← Chat</a>
-        <a href="/qe-dashboard">QE Dashboard</a>
       </nav>
 
       <article className="blog-article tp-article">
         <header>
-          <p className="blog-kicker">Test strategy &amp; plan</p>
           <h1>Moneybox: Test Strategy and Plan</h1>
           <p className="blog-byline">Jack Taylor · Senior Quality Engineer | Test Lead</p>
         </header>
