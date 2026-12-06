@@ -148,6 +148,161 @@ const RISKS = [
   },
 ]
 
+const STORY_FLOW = [
+  {
+    name: 'Refinement Session',
+    desc: 'The QE Should come prepared to these sessions and ensure that each story, by the end of refinement, is defined as follows:',
+    qualities: ['Clear', 'Testable', 'Complete', 'Bounded', 'Measurable', 'Independent', 'Output led', 'risk-aware'],
+    note: 'In our case, we will also expect a clear Given > When > Then scenario that can be directly lifted into our automation where appropriate.',
+  },
+  {
+    name: 'Review Testing Scope Checklist and add Test Cases (manually or AI)',
+    desc: 'Based on our refinement outputs, and alongside our checklist, we can add test cases to the story so that we can prepare any data/infrastructure required in advance of work being complete',
+  },
+]
+
+const BOARD_COLUMNS = [
+  { name: 'To Do', sub: 'Ready for Dev' },
+  { name: 'In Progress' },
+  { name: 'Code Review / Demo' },
+  { name: 'Test' },
+  { name: 'UAT', sub: 'Investment Operations', uat: true },
+  { name: 'Done', sub: 'Ready for Release' },
+]
+
+// PI plan: 6 two-week sprints, positions in weeks from the start of the PI
+const PI_SPRINTS = ['Sprint 1', 'Sprint 2', 'Sprint 3', 'Sprint 4', 'Sprint 5', 'Innovation']
+
+const PI_ROWS = [
+  // One row per BDD scenario, each spanning two sprints so delivery runs across all five
+  ...SCENARIOS.map((s, i) => ({
+    label: s.title,
+    group: `Scenario ${i + 1} · ${i === 0 ? 'Epic 1' : 'Epic 2'}`,
+    start: i * 2,
+    end: i * 2 + 4,
+    kind: 'dev',
+  })),
+  { label: 'Innovation Sprint', group: 'Innovation', start: 10, end: 12, kind: 'innovation' },
+]
+
+function PIPlan() {
+  const half = (w) => Math.round(w * 2) + 2 // grid line: column 1 is labels, 2 half-week units per week
+  return (
+    <figure className="tp-pi">
+      <div className="tp-table-wrap" tabIndex={0} role="region" aria-label="PI plan chart">
+        <div className="tp-pi-grid">
+          <div className="tp-pi-corner" style={{ gridRow: 1, gridColumn: 1 }}>
+            Planning Increment (12 weeks)
+          </div>
+          {PI_SPRINTS.map((s, i) => (
+            <div
+              key={s}
+              className={i === 5 ? 'tp-pi-sprint tp-pi-sprint-innov' : 'tp-pi-sprint'}
+              style={{ gridRow: 1, gridColumn: `${i * 4 + 2} / span 4` }}
+            >
+              {s}
+            </div>
+          ))}
+          {PI_ROWS.map((r, i) => (
+            <div key={r.label} className="tp-pi-row">
+              <div className="tp-pi-label" style={{ gridRow: i + 2 }}>
+                <span className="tp-pi-group">{r.group}</span>
+                {r.label}
+              </div>
+              <div
+                className={`tp-pi-bar tp-pi-${r.kind}`}
+                style={{ gridRow: i + 2, gridColumn: `${half(r.start)} / ${half(r.end)}` }}
+                title={`Week ${r.start} to week ${r.end}`}
+              />
+            </div>
+          ))}
+          {PI_SPRINTS.map((s, i) => (
+            <div
+              key={`line-${s}`}
+              className="tp-pi-gridline"
+              style={{ gridColumn: `${i * 4 + 2} / span 4`, gridRow: `2 / ${PI_ROWS.length + 2}` }}
+              aria-hidden="true"
+            />
+          ))}
+        </div>
+      </div>
+      <figcaption>PI plan: 5 delivery sprints and 1 innovation sprint</figcaption>
+    </figure>
+  )
+}
+
+const ENVIRONMENTS = [
+  ['Local', 'Dev'],
+  ['Main build', 'E1'],
+  ['QE', 'E2'],
+  ['Production', 'E3'],
+]
+
+const TOOL_QUESTIONS = [
+  'What am I testing?',
+  'Who is going to use it?',
+  'Who is going to maintain it?',
+  'What is the testability of my application?',
+  'What seams and layers do I need to test at?',
+  'What’s my time frame?',
+  'What other testing is already in place?',
+  'Do we have time to experiment?',
+  'Do we need real world devices?',
+]
+
+// Generic line icons (not product logos)
+const svg = (children) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    {children}
+  </svg>
+)
+
+const ICONS = {
+  phone: svg(
+    <>
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+      <path d="M10.5 18.5h3" />
+    </>,
+  ),
+  api: svg(
+    <>
+      <path d="M8 6l-5 6 5 6" />
+      <path d="M16 6l5 6-5 6" />
+      <path d="M13.5 4l-3 16" />
+    </>,
+  ),
+  gauge: svg(
+    <>
+      <path d="M3.5 16a8.5 8.5 0 1 1 17 0" />
+      <path d="M12 16l4.5-5" />
+      <circle cx="12" cy="16" r="1.2" fill="currentColor" />
+    </>,
+  ),
+  stack: svg(
+    <>
+      <path d="M12 3l9 4.5-9 4.5-9-4.5z" />
+      <path d="M3 12l9 4.5 9-4.5" />
+      <path d="M3 16.5l9 4.5 9-4.5" />
+    </>,
+  ),
+}
+
+const TOOLS = [
+  { name: 'Appium', use: 'Mobile UI and end-to-end.', icon: ICONS.phone },
+  { name: 'Playwright API', use: 'Endpoint functional testing.', icon: ICONS.api },
+  { name: 'k6', use: 'Performance and load testing.', icon: ICONS.gauge },
+  { name: 'Firebase Emulator Suite', use: 'Local integration testing.', icon: ICONS.stack },
+]
+
+// Top of the pyramid first
+const PYRAMID = [
+  { name: 'UAT and Exploratory', detail: 'IO team E2E, exploratory sessions' },
+  { name: 'Mobile UI E2E', detail: 'Appium · @smoke, @regression' },
+  { name: 'API and contract', detail: 'Playwright API · Plaid contract tests' },
+  { name: 'Integration', detail: 'Firebase Emulator Suite, run locally' },
+  { name: 'Unit', detail: 'Written by engineers alongside the code' },
+]
+
 const RCRCRC = [
   ['Recent', 'IBT is the new feature, so most risky'],
   ['Core', 'We must ensure existing functionality, such as adding to collections, remains stable'],
@@ -501,9 +656,177 @@ function MoneyboxTestPlan() {
 
           <Example>
             <Heading id="testing-example" level={3} />
-            <Placeholder>User Story Flow</Placeholder>
+            <h4 className="tp-subheading">Refinement</h4>
+            <p>At the start of a PI and of each sprint, we will have a Refinement Session</p>
+            <ol className="tp-flow tp-flow-wide" aria-label="Refinement steps">
+              {STORY_FLOW.map((node, i) => (
+                <li key={node.name} className="tp-flow-node">
+                  <span className="tp-flow-step">{i + 1}</span>
+                  <span className="tp-flow-name">{node.name}</span>
+                  {node.desc && <p className="tp-flow-desc">{node.desc}</p>}
+                  {node.qualities && (
+                    <ul className="tp-qualities" aria-label="Story definition">
+                      {node.qualities.map((q) => (
+                        <li key={q}>{q}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {node.note && (
+                    <p className="tp-flow-desc tp-flow-note">
+                      <span className="tp-gwt" aria-hidden="true">
+                        Given <span>›</span> When <span>›</span> Then
+                      </span>
+                      {node.note}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <p>Once the above is complete, the story can be moved into the <strong>To Do</strong> section of the following:</p>
+
+            <h4 className="tp-subheading">JIRA Board</h4>
+            <ul className="tp-stats" aria-label="Sprint cadence">
+              <li><strong>2 Week</strong> Sprints</li>
+              <li><strong>5 Sprints</strong> per PI (Planning Increment)</li>
+              <li><strong>1 Sprint</strong> for Innovation at end of PI</li>
+            </ul>
+            <ol className="tp-board" aria-label="JIRA board columns">
+              {BOARD_COLUMNS.map((c) => (
+                <li key={c.name} className={c.uat ? 'tp-board-col tp-board-uat' : 'tp-board-col'}>
+                  <span className="tp-board-name">{c.name}</span>
+                  {c.sub && <span className="tp-board-sub">{c.sub}</span>}
+                  <span className="tp-board-card" aria-hidden="true" />
+                  <span className="tp-board-card tp-board-card-short" aria-hidden="true" />
+                </li>
+              ))}
+            </ol>
+            <PIPlan />
+            <p>
+              It should be noted that whilst the Investment Operations team (our UAT in this project) have said that they need 1.5 weeks of time,
+              our work is broken down into smaller user stories, and would preferably involve UAT through development
+              rather than in one large chunk at the end. However, if this is a constraint, we can simply assign one
+              sprint at the end, with the Innovation sprint acting as contingency.
+            </p>
+            <p>Additional items to consider:</p>
+            <ul className="tp-qualities tp-considerations">
+              {[
+                'Holiday/Leave Planner',
+                'Production Support Rota',
+                'Defect Managers',
+                'Release Managers',
+                'Ceremony leaders/hosts',
+              ].map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+
+            <h4 className="tp-subheading">Environments</h4>
+            <p>
+              Dev should be completed locally, then we have a main build for testing, and then a Release Candidate
+              build for new features and regression.
+            </p>
+            <ol className="tp-envs" aria-label="Environments">
+              {ENVIRONMENTS.map(([name, code]) => (
+                <li key={name}>
+                  <span className="tp-env-code">{code}</span>
+                  <span className="tp-env-name">{name}</span>
+                </li>
+              ))}
+            </ol>
+
+            <h4 className="tp-subheading">Tech Stack</h4>
+            <p>
+              Now that we have established the work to be done, the risks associated with it, and how we are going to
+              work, we need to choose our tech stack and decide what to automate.
+            </p>
+            <p>When choosing tools, it&rsquo;s good to remember the key questions however -</p>
+            <div className="tp-thought">
+              <ul className="tp-thought-bubble" aria-label="Key questions when choosing tools">
+                {TOOL_QUESTIONS.map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
+              </ul>
+              <span className="tp-thought-dot tp-thought-dot-1" aria-hidden="true" />
+              <span className="tp-thought-dot tp-thought-dot-2" aria-hidden="true" />
+              <span className="tp-thought-dot tp-thought-dot-3" aria-hidden="true" />
+            </div>
+            <p>
+              The below is a realistic tech stack based on our needs. However, we need to be flexible and make sure we
+              are choosing tools based on both the need for them and the team&rsquo;s ability to use them
+            </p>
+            <ul className="tp-tools">
+              {TOOLS.map((t) => (
+                <li key={t.name} className="tp-tool">
+                  <span className="tp-tool-icon" aria-hidden="true">{t.icon}</span>
+                  <span className="tp-tool-name">{t.name}</span>
+                  <span className="tp-tool-use">{t.use}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h4 className="tp-subheading">Regression</h4>
+            <p>
+              Our key scenarios should be automated, and run on each release to the main branch using tags (
+              <code className="tp-tag">@smoke</code>, for example). We can then run our full suite when we release (
+              <code className="tp-tag">@regression</code>). We can also break tests down into their components (
+              <code className="tp-tag">@login</code>, <code className="tp-tag">@balance</code> etc). We can be flexible
+              here, and if our suite is lightweight enough, we can run full tests more often. Performance benchmarks
+              should also be recorded and reported for each release.
+            </p>
+
+            <h4 className="tp-subheading">UAT</h4>
+            <p>
+              We will rely heavily on the IO team for full E2E testing, and they should be as integrated into the team
+              as possible.
+            </p>
+            <figure className="tp-pyramid-fig">
+              <ol className="tp-pyramid" aria-label="Test pyramid, top to bottom">
+                {PYRAMID.map((tier, i) => (
+                  <li key={tier.name} style={{ width: `${40 + i * 15}%` }}>
+                    <span className="tp-pyramid-name">{tier.name}</span>
+                    <span className="tp-pyramid-detail">{tier.detail}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="tp-pyramid-side">
+                <span aria-hidden="true">{ICONS.gauge}</span> Performance (k6) benchmarks run alongside every release
+              </p>
+              <figcaption>Test pyramid for the IBT deposit project</figcaption>
+            </figure>
+
+            <h4 className="tp-subheading">Exploratory sessions</h4>
+            <p>
+              Each release should have at least one Exploratory session associated with it, with representation from
+              the entire team ideally.
+            </p>
+            <p>Test charters should be used, following a format such as:</p>
+            <figure className="tp-charter" aria-label="Example test charter">
+              <p className="tp-charter-title">Test Charter</p>
+              <dl>
+                <div>
+                  <dt>Explore</dt>
+                  <dd>the Add Money input</dd>
+                </div>
+                <div>
+                  <dt>With</dt>
+                  <dd>a variety of inputs</dd>
+                </div>
+                <div>
+                  <dt>To discover</dt>
+                  <dd>if it can accept valid numbers</dd>
+                </div>
+              </dl>
+              <figcaption>
+                &ldquo;Explore the Add Money input with a variety of inputs to discover if it can accept valid
+                numbers&rdquo;
+              </figcaption>
+            </figure>
+            <p>
+              We should pay particular attention to the risks identified earlier, as well as real world checks like
+              low battery, poor signal etc.
+            </p>
+
             <Placeholder>Testing Scope Checklist</Placeholder>
-            <Placeholder>Regression Risks</Placeholder>
           </Example>
         </section>
 
