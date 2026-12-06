@@ -165,7 +165,7 @@ const BOARD_COLUMNS = [
   { name: 'To Do', sub: 'Ready for Dev' },
   { name: 'In Progress' },
   { name: 'Code Review / Demo' },
-  { name: 'Test' },
+  { name: 'Test', sub: 'Demo when complete' },
   { name: 'UAT', sub: 'Investment Operations', uat: true },
   { name: 'Done', sub: 'Ready for Release' },
 ]
@@ -902,11 +902,12 @@ function MoneyboxTestPlan() {
             <ScopeChecklist />
             <p>Once the above is complete, the story can be moved into the <strong>To Do</strong> section of the following:</p>
 
-            <h4 className="tp-subheading">JIRA Board</h4>
+            <h4 className="tp-subheading">Story Flow</h4>
             <ul className="tp-stats" aria-label="Sprint cadence">
               <li><strong>2 Week</strong> Sprints</li>
               <li><strong>5 Sprints</strong> per PI (Planning Increment)</li>
               <li><strong>1 Sprint</strong> for Innovation at end of PI</li>
+              <li><strong>Daily</strong> 15-30 minute standup</li>
             </ul>
             <ol className="tp-board" aria-label="JIRA board columns">
               {BOARD_COLUMNS.map((c) => (
