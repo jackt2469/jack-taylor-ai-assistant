@@ -902,7 +902,6 @@ function MoneyboxTestPlan() {
             <ScopeChecklist />
             <p>Once the above is complete, the story can be moved into the <strong>To Do</strong> section of the following:</p>
 
-            <h4 className="tp-subheading">Story Flow</h4>
             <ul className="tp-stats" aria-label="Sprint cadence">
               <li><strong>2 Week</strong> Sprints</li>
               <li><strong>5 Sprints</strong> per PI (Planning Increment)</li>
