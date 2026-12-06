@@ -81,6 +81,15 @@ const SCENARIOS = [
   },
 ]
 
+const PCO_FLOW = [
+  { name: 'App Front End', parts: ['iOS', 'Android'] },
+  { name: 'Login', parts: ['Backend', 'Account Management'] },
+  { name: 'Deposit Entry', parts: ['Backend', 'Payment Services'] },
+  { name: 'Plaid Payment Orchestration service' },
+  { name: 'Customer Bank', parts: ['Native/Web app'] },
+  { name: 'Transaction Store', parts: ['Account Management', 'Ledger', 'Payment Services'] },
+]
+
 function Scenario({ title, steps }) {
   return (
     <div className="tp-scenario">
@@ -268,7 +277,22 @@ function MoneyboxTestPlan() {
               more manageable scenarios (if working to traditional user story values, we aim for 1, 2, 3 or 5 points).
               However, for the purposes of this exercise, we will work with these.
             </p>
-            <Placeholder>Product Coverage Outline (PCO)</Placeholder>
+            <h4 className="tp-subheading">Product Coverage Outline (PCO)</h4>
+            <ol className="tp-flow" aria-label="Deposit via IBT: system flow">
+              {PCO_FLOW.map((node, i) => (
+                <li key={i} className="tp-flow-node">
+                  <span className="tp-flow-step">{i + 1}</span>
+                  <span className="tp-flow-name">{node.name}</span>
+                  {node.parts && (
+                    <span className="tp-flow-parts">
+                      {node.parts.map((p) => (
+                        <span key={p} className="tp-chip">{p}</span>
+                      ))}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
             <Placeholder>Risk Assessment table</Placeholder>
           </Example>
         </section>

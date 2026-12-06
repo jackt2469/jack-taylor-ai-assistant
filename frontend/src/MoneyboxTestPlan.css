@@ -337,6 +337,94 @@
   color: var(--mb-muted);
 }
 
+/* PCO flow diagram */
+.tp-flow {
+  list-style: none;
+  margin: 16px 0 20px;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tp-flow-node {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 0 34px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid var(--mb-aqua);
+  box-shadow: 0 1px 8px rgba(1, 27, 27, 0.05);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.tp-flow-node:last-child {
+  margin-bottom: 0;
+}
+
+/* Arrow to the next node */
+.tp-flow-node:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -32px;
+  width: 2px;
+  height: 22px;
+  background: var(--mb-aqua-deep);
+  transform: translateX(-50%);
+}
+
+.tp-flow-node:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -34px;
+  border: 6px solid transparent;
+  border-top: 8px solid var(--mb-aqua-deep);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+.tp-flow-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 999px;
+  background: var(--mb-aqua);
+  color: var(--mb-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-flow-name {
+  font-weight: 600;
+  color: var(--mb-ink);
+}
+
+.tp-flow-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.tp-chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--mb-mist-2);
+  color: var(--mb-ink-2);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
 /* BDD scenarios */
 .tp-scenario {
   margin: 12px 0;
