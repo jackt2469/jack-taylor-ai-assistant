@@ -32,6 +32,75 @@ function Placeholder({ children }) {
   return <div className="tp-placeholder">To include: {children}</div>
 }
 
+const SCENARIOS = [
+  {
+    title: 'Make a deposit to Lifetime ISA via IBT',
+    steps: [
+      'Given I am logged into an eligible account',
+      'And I have entered a deposit amount of £200',
+      'When I select Lifetime ISA',
+      'And I select Deposit Instantly',
+      'Then I am transferred to my bank to complete the deposit',
+      'And my Lifetime ISA Cash balance updates once the funds are confirmed',
+    ],
+  },
+  {
+    title: 'Make a deposit to Stocks & Shares ISA Cash Balance via IBT',
+    steps: [
+      'Given I am logged into an eligible account',
+      'And I have entered a deposit amount of £200',
+      'When I select Stocks & Shares ISA',
+      'And I select Available Cash from the Depositing to field',
+      'And I select Deposit Instantly',
+      'Then I am transferred to my bank to complete the deposit',
+      'And my Stocks and Shares Cash balance updates once the funds are confirmed',
+    ],
+  },
+  {
+    title: 'Make a deposit to Stocks & Shares ISA Investment Balance via IBT',
+    steps: [
+      'Given I am logged into an eligible account',
+      'And I have entered a deposit amount of £200',
+      'When I select Stocks & Shares ISA',
+      'And I select Investment Allocation from the Depositing to field',
+      'And I select Deposit Instantly',
+      'Then I am transferred to my bank to complete the deposit',
+      'And my Stocks and Shares Investment balance updates once the funds are confirmed',
+    ],
+  },
+  {
+    title: 'Make a deposit to Stocks & Shares ISA via IBT, defaulting selection to Cash Balance',
+    steps: [
+      'Given I am logged into an eligible account',
+      'And I have entered a deposit amount of £200',
+      'When I select Stocks & Shares ISA',
+      'And I select Deposit Instantly',
+      'Then I am transferred to my bank to complete the deposit',
+      'And my Stocks and Shares Cash balance updates once the funds are confirmed',
+    ],
+  },
+]
+
+function Scenario({ title, steps }) {
+  return (
+    <div className="tp-scenario">
+      <p className="tp-scenario-title">
+        <span className="tp-kw">Scenario:</span> {title}
+      </p>
+      <ul>
+        {steps.map((step) => {
+          const [kw, ...rest] = step.split(' ')
+          return (
+            <li key={step} className={kw === 'And' ? 'tp-step-and' : undefined}>
+              <span className="tp-kw">{kw}</span> {rest.join(' ')}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
 function Contents() {
   return (
     <nav className="tp-toc" aria-label="Contents">
@@ -161,7 +230,44 @@ function MoneyboxTestPlan() {
               </a>
               <figcaption>Example Mapping session</figcaption>
             </figure>
-            <Placeholder>User Stories (BDD AC)</Placeholder>
+            <h4 className="tp-subheading">User Stories</h4>
+            <p>
+              After processing our example mapping board, its clear we have 2 main Epics here that we will focus on
+              for this exercise;
+            </p>
+            <div className="tp-stories">
+              <div className="tp-story">
+                <p className="tp-story-label">Epic 1 · Cash</p>
+                <p><strong>As a</strong> moneybox customer with an eligible account</p>
+                <p><strong>I want</strong> to make a cash deposit via IBT to my Cash balance</p>
+                <p><strong>So that</strong> I can instantly increase my cash balance</p>
+              </div>
+              <div className="tp-story">
+                <p className="tp-story-label">Epic 2 · Stocks and Shares</p>
+                <p><strong>As a</strong> moneybox customer with an eligible account</p>
+                <p><strong>I want</strong> to make a cash deposit via IBT to my Stocks and Shares Balance</p>
+                <p><strong>So that</strong> I can instantly increase my investment balance</p>
+              </div>
+            </div>
+            <p>
+              From these, we can then create some BDD style Given/When/Then scenarios that we will evaluate our
+              delivery on. Agreeing these with the 3 amigos is incredibly important at this stage as it creates the
+              happy path scenarios that will constitute our Acceptance Criteria.
+            </p>
+            <p>
+              Of course, we will have many negative, boundary and edge cases alongside these, but the important factor
+              here is that we define and align on expected behaviour.
+            </p>
+            <h4 className="tp-subheading">Acceptance Criteria (BDD Scenarios)</h4>
+            {SCENARIOS.map((s) => (
+              <Scenario key={s.title} {...s} />
+            ))}
+            <p className="tp-footnote">
+              <strong>Note:</strong> The above scenarios feel a little broad and too close to the epic (too many
+              Ands!). I imagine in a real refinement session we would probably break this out further into smaller,
+              more manageable scenarios (if working to traditional user story values, we aim for 1, 2, 3 or 5 points).
+              However, for the purposes of this exercise, we will work with these.
+            </p>
             <Placeholder>Product Coverage Outline (PCO)</Placeholder>
             <Placeholder>Risk Assessment table</Placeholder>
           </Example>

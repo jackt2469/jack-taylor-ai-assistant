@@ -291,6 +291,89 @@
   }
 }
 
+/* Sub-headings inside example panels */
+.mb-page .tp-subheading {
+  margin: 28px 0 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--mb-ink);
+}
+
+/* User story cards */
+.tp-stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+
+.tp-story {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border-left: 4px solid var(--mb-aqua);
+  box-shadow: 0 1px 8px rgba(1, 27, 27, 0.05);
+}
+
+.tp-story p {
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+
+.tp-story p:last-child {
+  margin-bottom: 0;
+}
+
+.tp-story strong {
+  color: var(--mb-aqua-deep);
+}
+
+.mb-page .tp-story .tp-story-label {
+  margin-bottom: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mb-muted);
+}
+
+/* BDD scenarios */
+.tp-scenario {
+  margin: 12px 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 8px rgba(1, 27, 27, 0.05);
+  font-size: 0.95rem;
+}
+
+.mb-page .tp-scenario .tp-scenario-title {
+  margin: 0 0 10px;
+  font-weight: 600;
+  color: var(--mb-ink);
+}
+
+.tp-scenario ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+}
+
+.tp-scenario li {
+  margin: 0;
+  padding: 2px 0;
+  line-height: 1.5;
+}
+
+.tp-scenario li.tp-step-and {
+  padding-left: 1.5em;
+}
+
+.tp-kw {
+  font-weight: 600;
+  color: var(--mb-aqua-deep);
+}
+
 /* Example media (video and photos) */
 .tp-media {
   margin: 14px 0;
