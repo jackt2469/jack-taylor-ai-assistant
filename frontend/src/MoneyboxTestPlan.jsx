@@ -231,6 +231,194 @@ function PIPlan() {
   )
 }
 
+const SCOPE_QUESTIONS = [
+  {
+    q: 'Functional testing required?',
+    a: 'If yes, create test coverage for:',
+    list: [
+      '1 positive end-to-end deposit scenario',
+      '1 negative scenario (e.g. payment rejected or abandoned)',
+      '1 edge case (e.g. minimum/maximum amount or invalid amount)',
+      '1 regression scenario for existing Add Money / Weekly Collection behaviour',
+    ],
+  },
+  {
+    q: 'Is new test data required?',
+    a: 'Eligible and ineligible customer profiles, Lifetime ISA and Stocks & Shares products, and suitable IBT amounts.',
+  },
+  {
+    q: 'Does the story involve the Plaid IBT journey?',
+    a: 'Cover authorisation, return to Moneybox, and failure, rejection or abandonment paths where applicable.',
+  },
+  {
+    q: 'Are payment status and confirmation covered?',
+    a: 'Check Processing and Cleared states; confirm funds are not allocated before backend confirmation.',
+  },
+  {
+    q: 'Is the deposit allocated to the correct destination?',
+    a: 'Check Cash vs Investment selection, default-to-Cash behaviour, and the resulting balance.',
+  },
+  {
+    q: 'Could duplicate processing occur?',
+    a: 'Check repeated callbacks or retries do not create duplicate deposits or allocations.',
+  },
+  {
+    q: 'Are upstream or downstream systems affected?',
+    a: 'Identify Plaid, payment processing, balance updates, notifications, or other dependencies; add a point of contact if needed.',
+  },
+  {
+    q: 'Is regression coordination required?',
+    a: 'Confirm whether the existing Add Money and Weekly Collection journeys need regression coverage or support from another team.',
+  },
+  {
+    q: 'Does the story change customer-facing messaging or status?',
+    a: 'Check confirmation, Processing status, errors and any relevant notifications.',
+  },
+  {
+    q: 'Has the meaning of ‘instant’ been agreed?',
+    a: 'Confirm when the customer should see the deposit and balance update, and what happens while the payment is Processing.',
+  },
+]
+
+const SCOPE_CHECKS = [
+  {
+    title: 'Mobile-specific',
+    note: 'iOS & Android app',
+    icon: 'phone',
+    items: [
+      'End-to-end flow on iOS and Android (latest supported versions)',
+      'App states: foreground, background and app resume',
+      'Network changes (Wi-Fi ⇄ mobile data), poor / no connectivity',
+      'Deep links / return from Plaid to the correct screen',
+      'Error handling and user messaging on mobile',
+      'UI and layout on common device sizes',
+      'App permissions (if applicable, e.g. notifications)',
+      'Session handling (e.g. app timeout and re-authentication)',
+      'Accessibility on mobile (e.g. screen reader, dynamic text size)',
+    ],
+  },
+  {
+    title: 'Non-functional',
+    note: 'Add or remove based on scope',
+    icon: 'gauge',
+    items: [
+      'Performance: deposit flow response times and key APIs',
+      'Reliability: handling timeouts, retries and provider failures',
+      'Resilience: upstream (Plaid/payment) error and recovery scenarios',
+      'Accessibility: WCAG 2.2 AA (app accessibility checks)',
+      'Compatibility: supported iOS/Android versions',
+      'Monitoring / logging: key events and errors captured',
+    ],
+  },
+  {
+    title: 'Sanity',
+    note: 'Quick regression before release',
+    icon: 'check',
+    items: [
+      'Eligible customer and account tested',
+      'Lifetime ISA destination tested',
+      'Stocks & Shares Cash and Investment destinations tested',
+      'Default-to-Cash behaviour tested',
+      'Plaid approval, rejection and abandonment paths considered',
+      'Processing and Cleared states verified',
+      'Duplicate callback / retry behaviour checked',
+      'Existing Weekly Collection regression considered',
+    ],
+  },
+]
+
+function ScopeChecklist() {
+  return (
+    <section className="tp-scope" aria-labelledby="scope-title">
+      <header className="tp-scope-head">
+        <div>
+          <p id="scope-title" className="tp-scope-title">Testing Scope Checklist</p>
+          <p className="tp-scope-sub">Complete when a story is brought into a sprint</p>
+        </div>      </header>
+
+      <div className="tp-scope-fields" aria-hidden="true">
+        <span className="tp-scope-field">
+          <strong>Story / Jira</strong>
+          <span className="tp-scope-input" />
+        </span>
+        <span className="tp-scope-field">
+          <strong>Automation required?</strong>
+          <span className="tp-box" /> Yes <span className="tp-box" /> No
+        </span>
+        <span className="tp-scope-field">
+          <strong>Testing type</strong>
+          <span className="tp-box" /> Functional <span className="tp-box" /> Non-functional <span className="tp-box" /> Both
+        </span>
+      </div>
+
+      <p className="tp-scope-label">Questions to discuss</p>
+      <ol className="tp-scope-questions">
+        {SCOPE_QUESTIONS.map((x) => (
+          <li key={x.q}>
+            <strong>{x.q}</strong>
+            <span>{x.a}</span>
+            {x.list && (
+              <ul>
+                {x.list.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <div className="tp-scope-checks">
+        {SCOPE_CHECKS.map((group) => (
+          <div key={group.title} className="tp-scope-group">
+            <p className="tp-scope-group-title">
+              <span className="tp-scope-group-icon" aria-hidden="true">{ICONS[group.icon]}</span>
+              <span>
+                {group.title} checks
+                <small>{group.note}</small>
+              </span>
+            </p>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item}>
+                  <span className="tp-box" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+const TRIAGE_CRITERIA = [
+  'Discovered in (environment)',
+  'Areas affected',
+  'Severity',
+  'Root Cause',
+  'Technical Impact',
+  'Brand Impact',
+  'Estimated time to fix',
+  'Future mitigation steps',
+  'Assigned to',
+]
+
+const MONITOR_STEPS = [
+  { name: 'Production', icon: 'phone', parts: ['Real customers', 'iOS / Android'] },
+  { name: 'Monitoring', icon: 'gauge', parts: ['Cloud monitoring', 'Firebase Performance Monitoring'] },
+  { name: 'Alerts', icon: 'bell', parts: ['Spikes in failures'], alert: true },
+  { name: 'Response', icon: 'people', parts: ['Dev team', 'Production support rota'] },
+]
+
+const RETRO_COLUMNS = [
+  { name: 'What went well', icon: '✓', tone: 'good' },
+  { name: 'What didn’t go well', icon: '✕', tone: 'bad' },
+  { name: 'How can we improve', icon: '↑', tone: 'improve' },
+  { name: 'Special thanks', icon: '♥', tone: 'thanks' },
+]
+
 const ENVIRONMENTS = [
   ['Local', 'Dev'],
   ['Main build', 'E1'],
@@ -276,6 +464,34 @@ const ICONS = {
       <path d="M3.5 16a8.5 8.5 0 1 1 17 0" />
       <path d="M12 16l4.5-5" />
       <circle cx="12" cy="16" r="1.2" fill="currentColor" />
+    </>,
+  ),
+  bug: svg(
+    <>
+      <rect x="7.5" y="8" width="9" height="12" rx="4.5" />
+      <path d="M9.5 8a2.5 2.5 0 0 1 5 0" />
+      <path d="M12 12v8" />
+      <path d="M7.5 12H4M7.5 16H4M16.5 12H20M16.5 16H20M9 5L7.5 3.5M15 5l1.5-1.5" />
+    </>,
+  ),
+  bell: svg(
+    <>
+      <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
+      <path d="M10 20.5a2 2 0 0 0 4 0" />
+    </>,
+  ),
+  people: svg(
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+      <circle cx="17" cy="9" r="2.4" />
+      <path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5" />
+    </>,
+  ),
+  check: svg(
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12.5l2.7 2.7L16 9.8" />
     </>,
   ),
   stack: svg(
@@ -645,12 +861,13 @@ function MoneyboxTestPlan() {
           </p>
           <p>This includes, but is not limited to;</p>
           <ul>
-            <li><strong>E2E story flow</strong> - how something is picked up, worked on, tested and released.</li>
-            <li>What environments do we have and what are they for?</li>
+            <li><strong>E2E story flow</strong> - how something is refined, worked on, tested and released.</li>
             <li>
               <strong>Testing Scope Checklist</strong> - how do we assess each story for test parameters, such as
               automation and non-functional requirements?
             </li>
+            <li><strong>Environments</strong> - what environments do we have and what are they for?</li>
+            <li><strong>Tech Stack</strong> - what&rsquo;s an appropriate tech stack to suit our needs?</li>
             <li><strong>Regression</strong> - how do we test and release?</li>
           </ul>
 
@@ -682,6 +899,7 @@ function MoneyboxTestPlan() {
                 </li>
               ))}
             </ol>
+            <ScopeChecklist />
             <p>Once the above is complete, the story can be moved into the <strong>To Do</strong> section of the following:</p>
 
             <h4 className="tp-subheading">JIRA Board</h4>
@@ -715,6 +933,7 @@ function MoneyboxTestPlan() {
                 'Defect Managers',
                 'Release Managers',
                 'Ceremony leaders/hosts',
+                'Capacity Planning',
               ].map((x) => (
                 <li key={x}>{x}</li>
               ))}
@@ -825,8 +1044,6 @@ function MoneyboxTestPlan() {
               We should pay particular attention to the risks identified earlier, as well as real world checks like
               low battery, poor signal etc.
             </p>
-
-            <Placeholder>Testing Scope Checklist</Placeholder>
           </Example>
         </section>
 
@@ -849,9 +1066,109 @@ function MoneyboxTestPlan() {
 
           <Example>
             <Heading id="retrospective-example" level={3} />
-            <Placeholder>Retrospective template</Placeholder>
-            <Placeholder>Monitoring example</Placeholder>
-            <Placeholder>Bug tracking template</Placeholder>
+            <h4 className="tp-subheading">Retrospective</h4>
+            <ol className="tp-retro" aria-label="Retrospective board">
+              {RETRO_COLUMNS.map((c) => (
+                <li key={c.name} className={`tp-retro-col tp-retro-${c.tone}`}>
+                  <span className="tp-retro-head">
+                    <span className="tp-retro-icon" aria-hidden="true">{c.icon}</span>
+                    {c.name}
+                  </span>
+                  <span className="tp-retro-note" aria-hidden="true" />
+                  <span className="tp-retro-note tp-retro-note-tilt" aria-hidden="true" />
+                  <span className="tp-retro-note tp-retro-note-short" aria-hidden="true" />
+                </li>
+              ))}
+            </ol>
+            <div className="tp-mvp">
+              <span className="tp-mvp-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
+                  <path d="M8 6H5a3 3 0 0 0 3 4" />
+                  <path d="M16 6h3a3 3 0 0 1-3 4" />
+                  <path d="M12 13v4" />
+                  <path d="M8.5 20h7" />
+                  <path d="M10 17h4v3h-4z" />
+                </svg>
+              </span>
+              <p>
+                A <strong>sprint MVP</strong> can also be voted for, with an appropriate internal reward system acting
+                as incentive for people to go above and beyond.
+              </p>
+            </div>
+            <h4 className="tp-subheading">Monitoring</h4>
+            <p>
+              We would need constant cloud monitoring alongside Firebase tools such as Performance Monitoring so that
+              we can feedback real world data into our future testing and development.
+            </p>
+            <p>
+              Alerts should be set up so that spikes in failures are brought to the attention of our dev team, or the
+              production support team currently on rota.
+            </p>
+            <figure className="tp-monitor">
+              <ol className="tp-monitor-steps" aria-label="Monitoring and alerting loop">
+                {MONITOR_STEPS.map((s) => (
+                  <li key={s.name} className={s.alert ? 'tp-monitor-alert' : undefined}>
+                    <span className="tp-monitor-icon" aria-hidden="true">{ICONS[s.icon]}</span>
+                    <span className="tp-monitor-name">{s.name}</span>
+                    <span className="tp-flow-parts">
+                      {s.parts.map((p) => (
+                        <span key={p} className="tp-chip">{p}</span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <div className="tp-monitor-loop">
+                <span aria-hidden="true">↺</span> Real world data fed back into future testing and development
+              </div>
+            </figure>
+            <h4 className="tp-subheading">Bug Triage</h4>
+            <p>
+              Defects should be documented and discussed in a Bug Triage ceremony in which we assess each issue found
+              and decide whether to convert it to a user story or not. We will also identify steps to mitigate similar
+              issues arising.
+            </p>
+            <p>
+              We will have a number of criteria by which we assess a bug, and if it&rsquo;s not deemed worthwhile
+              enough to turn into a user story, then it is discarded. This is because all too often backlogs get
+              cluttered with hundreds of old and small issues that will never get worked on.
+            </p>
+            <figure className="tp-triage" aria-label="Bug triage flow">
+              <div className="tp-triage-start">
+                <span className="tp-triage-icon" aria-hidden="true">{ICONS.bug}</span>
+                Defect found and documented
+              </div>
+              <div className="tp-triage-card">
+                <p className="tp-triage-title">Bug Triage: criteria</p>
+                <dl className="tp-triage-fields">
+                  {TRIAGE_CRITERIA.map((c) => (
+                    <div key={c}>
+                      <dt>{c}</dt>
+                      <dd aria-hidden="true" />
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="tp-triage-decision">
+                <span>Worthwhile enough to become a user story?</span>
+              </div>
+              <div className="tp-triage-outcomes">
+                <div className="tp-triage-yes">
+                  <span className="tp-triage-answer">Yes</span>
+                  <strong>Convert to user story</strong>
+                  <span>Added to the backlog and refined like any other story</span>
+                </div>
+                <div className="tp-triage-no">
+                  <span className="tp-triage-answer">No</span>
+                  <strong>Discard</strong>
+                  <span>Keeps the backlog free of old and small issues</span>
+                </div>
+              </div>
+              <div className="tp-triage-mitigate">
+                Either way: identify steps to mitigate similar issues arising
+              </div>
+            </figure>
           </Example>
         </section>
 
