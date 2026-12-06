@@ -90,6 +90,111 @@ const PCO_FLOW = [
   { name: 'Transaction Store', parts: ['Account Management', 'Ledger', 'Payment Services'] },
 ]
 
+const RISK_FACTORS = [
+  { key: 'historic', label: 'Historic Instability' },
+  { key: 'reputational', label: 'Reputational Impact' },
+  { key: 'technical', label: 'Technical Impact' },
+  { key: 'rto', label: 'RTO (Recovery time objective)' },
+]
+
+const GRADE_POINTS = { Low: 1, Medium: 2, High: 3 }
+
+const riskScore = (r) => RISK_FACTORS.reduce((sum, f) => sum + GRADE_POINTS[r[f.key]], 0)
+
+const RISKS = [
+  {
+    risk: 'Funds leave customer bank but balance does not update',
+    systems: 'Plaid, Payment Services, Transaction Store (Account Management, Ledger)',
+    historic: 'Medium',
+    reputational: 'High',
+    technical: 'High',
+    rto: 'High',
+    causes: 'Payment confirmation not received from Plaid, ledger write failure, delayed settlement',
+    mitigation:
+      'End-to-end reconciliation between payments and ledger, idempotent payment processing, alerting on unmatched payments, ops runbook',
+  },
+  {
+    risk: 'Plaid Authorisation Fails',
+    systems: 'Plaid, Front End, Back End',
+    historic: 'Low',
+    reputational: 'Medium',
+    technical: 'Medium',
+    rto: 'High',
+    causes: 'Provider outage, timeout, app closed',
+    mitigation:
+      'Contract tests, Plaid system monitoring, clear failure messaging with a retry journey for the customer',
+  },
+  {
+    risk: 'Deposit allocated to the wrong Stocks & Shares ISA balance',
+    systems: 'Front End, Deposit Entry (Payment Services), Transaction Store (Ledger)',
+    historic: 'Low',
+    reputational: 'High',
+    technical: 'Medium',
+    rto: 'Medium',
+    causes: "Incorrect 'Depositing to' mapping, default to Cash Balance not applied, allocation logic error",
+    mitigation:
+      "Automated BDD scenarios for each 'Depositing to' option and the default, unit tests on allocation logic, ledger reconciliation checks",
+  },
+  {
+    risk: 'Customer not returned to the app after completing payment at their bank',
+    systems: 'Customer Bank (Native/Web app), App Front End (iOS/Android)',
+    historic: 'Medium',
+    reputational: 'Medium',
+    technical: 'Medium',
+    rto: 'Low',
+    causes: 'Deep link misconfiguration, bank app not installed (web fallback), OS or bank app updates',
+    mitigation:
+      'Device matrix testing across iOS/Android with native and web bank flows, deep link monitoring, balance refresh on app resume',
+  },
+]
+
+const RCRCRC = [
+  ['Recent', 'IBT is the new feature, so most risky'],
+  ['Core', 'We must ensure existing functionality, such as adding to collections, remains stable'],
+  ['Risk', 'Duplicated or failed transactions pose the biggest impact on the customer'],
+  ['Configuration sensitive', 'Our interactions with plaid/the customers bank are ultra sensitive'],
+  ['Repaired', 'What have we recently updated, are we including this in our regression checks?'],
+  ['Chronic', 'Look at our existing defect log and diagnose problem areas'],
+]
+
+function NightmareHeadline() {
+  return (
+    <figure className="tp-news" aria-label="Nightmare headline: Markets collapse as Aliens invade">
+      <div className="tp-news-masthead">
+        <span className="tp-news-meta">Vol. 404</span>
+        <span className="tp-news-title">The Daily Nightmare</span>
+        <span className="tp-news-meta">Extra! Extra!</span>
+      </div>
+      <div className="tp-news-dateline">
+        <span>Late Edition</span>
+        <span>Price: Your Entire Savings</span>
+      </div>
+      <h5 className="tp-news-headline">Markets Collapse as Aliens Invade</h5>
+      <p className="tp-news-standfirst">
+        Millions rush to empty their bank accounts and savings as panic spreads
+      </p>
+      <div className="tp-news-body">
+        <svg className="tp-news-art" viewBox="0 0 200 140" role="img" aria-label="A flying saucer beaming up a crashing stock chart">
+          <rect width="200" height="140" fill="#e8e1cf" />
+          <polygon points="80,52 120,52 150,140 50,140" fill="#d6cdb4" />
+          <polyline points="20,70 50,82 70,76 95,104 120,98 150,128 180,134" fill="none" stroke="#1a1a1a" strokeWidth="4" strokeLinejoin="round" />
+          <polygon points="180,134 166,134 176,124" fill="#1a1a1a" />
+          <ellipse cx="100" cy="40" rx="20" ry="13" fill="#bfb6a0" stroke="#1a1a1a" strokeWidth="2.5" />
+          <ellipse cx="100" cy="48" rx="46" ry="11" fill="#5b5547" stroke="#1a1a1a" strokeWidth="2.5" />
+          <circle cx="76" cy="48" r="3" fill="#e8e1cf" />
+          <circle cx="100" cy="51" r="3" fill="#e8e1cf" />
+          <circle cx="124" cy="48" r="3" fill="#e8e1cf" />
+        </svg>
+        <div className="tp-news-cols" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <span key={i} className="tp-news-line" style={{ width: `${[100, 92, 97, 85, 100, 60][i % 6]}%` }} />
+          ))}
+        </div>
+      </div>
+    </figure>
+  )
+}
+
 function Scenario({ title, steps }) {
   return (
     <div className="tp-scenario">
@@ -293,7 +398,86 @@ function MoneyboxTestPlan() {
                 </li>
               ))}
             </ol>
-            <Placeholder>Risk Assessment table</Placeholder>
+            <p>
+              Here we have a very high level overview of the systems involved in the process. As with the previous
+              section, further investigation would certainly make this more complex, but we will focus on these key
+              areas when deciding where our greatest risks lie.
+            </p>
+
+            <h4 className="tp-subheading">Risk Assessment</h4>
+            <p>
+              To help us complete this risk assessment, we will use the following table. In the workplace, the team
+              would collectively decide the factors to grade against and would fill this in gradually across multiple
+              time-boxed sessions.
+            </p>
+            <div className="tp-table-wrap" tabIndex={0} role="region" aria-label="Risk assessment table">
+              <table className="tp-risk-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Risk</th>
+                    <th scope="col">Affected Systems</th>
+                    {RISK_FACTORS.map((f) => (
+                      <th key={f.key} scope="col">{f.label}</th>
+                    ))}
+                    <th scope="col">Potential Cause(s)</th>
+                    <th scope="col">Risk Score</th>
+                    <th scope="col">Mitigation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {RISKS.map((r) => (
+                    <tr key={r.risk}>
+                      <th scope="row">{r.risk}</th>
+                      <td>{r.systems}</td>
+                      {RISK_FACTORS.map((f) => (
+                        <td key={f.key}>
+                          <span className={`tp-grade tp-grade-${r[f.key].toLowerCase()}`}>{r[f.key]}</span>
+                        </td>
+                      ))}
+                      <td>{r.causes}</td>
+                      <td>
+                        <span className="tp-score">{riskScore(r)}</span>
+                      </td>
+                      <td>{r.mitigation}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="tp-footnote">
+              Risk score: Low = 1, Medium = 2, High = 3 for each of Historic Instability, Reputational Impact,
+              Technical Impact and RTO, giving a score out of 12.
+            </p>
+            <p>
+              There are additional exercises that we can complete here when assessing risk. In particular, my two
+              favorites are the RCRCRC approach, and the Nightmare Headline game.
+            </p>
+
+            <h4 className="tp-subheading">RCRCRC</h4>
+            <dl className="tp-rcrcrc">
+              {RCRCRC.map(([term, desc]) => (
+                <div key={term} className="tp-rcrcrc-item">
+                  <dt>
+                    <span className="tp-rcrcrc-letter">{term[0]}</span>
+                    {term}
+                  </dt>
+                  <dd>{desc}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <h4 className="tp-subheading">Nightmare Headline</h4>
+            <NightmareHeadline />
+            <p>
+              Markets collapse as Aliens invade - millions rush to empty their bank accounts and savings as panic
+              spreads - how would our systems cope? What stress testing measures do we have in place?
+            </p>
+            <p>
+              Once we have completed our risk assessment, we can create new stories to mitigate risks, add them to our
+              regression checks, or take a variety of measures with no limit on the options available. For example, we
+              could identify that we need a production support channel with Plaid, and to agree on a SLA that they will
+              respond to issues within a certain timeframe.
+            </p>
           </Example>
         </section>
 

@@ -425,6 +425,244 @@
   font-weight: 500;
 }
 
+/* Risk assessment table */
+.tp-table-wrap {
+  margin: 16px 0 8px;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 8px rgba(1, 27, 27, 0.05);
+}
+
+.tp-table-wrap:focus-visible {
+  outline: 2px solid var(--mb-aqua-deep);
+  outline-offset: 2px;
+}
+
+.tp-risk-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.tp-risk-table th,
+.tp-risk-table td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--mb-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tp-risk-table thead th {
+  background: var(--mb-mist-2);
+  color: var(--mb-ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: bottom;
+}
+
+.tp-risk-table tbody th {
+  font-weight: 600;
+  color: var(--mb-ink);
+  min-width: 150px;
+}
+
+.tp-risk-table tbody tr:last-child th,
+.tp-risk-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tp-grade,
+.tp-score {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tp-grade-low {
+  background: var(--mb-aqua-xl);
+  color: var(--mb-aqua-deep);
+}
+
+.tp-grade-medium {
+  background: #fff1d6;
+  color: #7a4b00;
+}
+
+.tp-grade-high {
+  background: #fde2e1;
+  color: #8f1d1a;
+}
+
+.tp-score {
+  background: var(--mb-deep);
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* RCRCRC */
+.tp-rcrcrc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.tp-rcrcrc-item {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 8px rgba(1, 27, 27, 0.05);
+}
+
+.tp-rcrcrc dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--mb-ink);
+}
+
+.tp-rcrcrc-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 8px;
+  background: var(--mb-aqua);
+  font-weight: 700;
+}
+
+.tp-rcrcrc dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--mb-ink-2);
+}
+
+/* Nightmare headline newspaper */
+.tp-news {
+  margin: 16px auto 20px;
+  max-width: 560px;
+  padding: 22px 24px 24px;
+  background: #f4efe1;
+  color: #1a1a1a;
+  font-family: Georgia, 'Times New Roman', serif;
+  box-shadow: 0 6px 20px rgba(1, 27, 27, 0.15);
+  transform: rotate(-1.2deg);
+}
+
+.tp-news-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 3px double #1a1a1a;
+}
+
+.tp-news-title {
+  font-family: 'Old English Text MT', 'UnifrakturMaguntia', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.tp-news-meta {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.tp-news-dateline {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid #1a1a1a;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mb-page .tp-news-headline {
+  margin: 16px 0 8px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+}
+
+.mb-page .tp-news-standfirst {
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1a1a1a;
+  font-style: italic;
+  font-size: 1.05rem;
+  text-align: center;
+  color: #1a1a1a;
+}
+
+.tp-news-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.tp-news-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #1a1a1a;
+}
+
+.tp-news-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.tp-news-line {
+  display: block;
+  height: 5px;
+  border-radius: 2px;
+  background: #b9b19c;
+}
+
+@media (max-width: 600px) {
+  .tp-news {
+    padding: 16px;
+    transform: none;
+  }
+
+  .tp-news-title {
+    font-size: 1.4rem;
+  }
+
+  .mb-page .tp-news-headline {
+    font-size: 1.6rem;
+  }
+
+  .tp-news-meta {
+    display: none;
+  }
+}
+
 /* BDD scenarios */
 .tp-scenario {
   margin: 12px 0;
