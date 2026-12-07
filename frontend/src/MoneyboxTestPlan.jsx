@@ -504,6 +504,13 @@ const ICONS = {
       <circle cx="12" cy="15.6" r="0.9" fill="currentColor" />
     </>,
   ),
+  info: svg(
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5.5" />
+      <circle cx="12" cy="7.8" r="1" fill="currentColor" />
+    </>,
+  ),
   stack: svg(
     <>
       <path d="M12 3l9 4.5-9 4.5-9-4.5z" />
@@ -955,10 +962,10 @@ function MoneyboxTestPlan() {
             </ol>
             <PIPlan />
             <p>
-              It&rsquo;s worth noting that although the Investment Operations (IO) team, who will be carrying out UAT
-              for this project, have indicated that they require 1.5 weeks for testing, our work is broken down into
-              smaller user stories. Ideally, we would involve UAT throughout development, allowing testing and feedback
-              to happen incrementally rather than in one large phase at the end.
+              The Investment Operations (IO) team, who will act as UAT for this project, have asked for 1.5 weeks
+              of testing. As our work is broken down into smaller user stories, we would ideally involve UAT
+              throughout development, allowing testing and feedback to happen incrementally rather than in one large
+              phase at the end.
             </p>
             <p>
               However, if this is a constraint for the IO team, we could allocate a dedicated sprint at the end of
@@ -986,8 +993,8 @@ function MoneyboxTestPlan() {
 
             <h4 className="tp-subheading">Environments</h4>
             <p>
-              Dev should be completed locally, then we have a main build for testing, and then a Release Candidate
-              build for new features and regression.
+              Dev should be completed locally, then we have a main build for new features, and then a Release
+              Candidate build for regression/integration.
             </p>
             <ol className="tp-envs" aria-label="Environments">
               {ENVIRONMENTS.map(([name, code]) => (
@@ -1041,6 +1048,14 @@ function MoneyboxTestPlan() {
               here, and if our suite is lightweight enough, we can run full tests more often. Performance benchmarks
               should also be recorded and reported for each release.
             </p>
+            <aside className="tp-info" aria-label="Information: third-party testability">
+              <span className="tp-info-icon" aria-hidden="true">{ICONS.info}</span>
+              <p>
+                With our automation, and as mentioned above, we need to understand how our systems will interact with
+                Plaid and other third-party platforms (e.g. customer bank apps) before committing to exact scenarios.
+                There could be issues around testability here.
+              </p>
+            </aside>
 
             <h4 className="tp-subheading">UAT</h4>
             <p>
