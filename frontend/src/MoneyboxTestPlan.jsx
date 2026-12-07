@@ -28,10 +28,6 @@ function Example({ children }) {
   return <div className="tp-example">{children}</div>
 }
 
-function Placeholder({ children }) {
-  return <div className="tp-placeholder">To include: {children}</div>
-}
-
 const SCENARIOS = [
   {
     title: 'Make a deposit to Lifetime ISA via IBT',
@@ -53,7 +49,7 @@ const SCENARIOS = [
       'And I select Available Cash from the Depositing to field',
       'And I select Deposit Instantly',
       'Then I am transferred to my bank to complete the deposit',
-      'And my Stocks and Shares Cash balance updates once the funds are confirmed',
+      'And my Stocks & Shares Cash balance updates once the funds are confirmed',
     ],
   },
   {
@@ -65,7 +61,7 @@ const SCENARIOS = [
       'And I select Investment Allocation from the Depositing to field',
       'And I select Deposit Instantly',
       'Then I am transferred to my bank to complete the deposit',
-      'And my Stocks and Shares Investment balance updates once the funds are confirmed',
+      'And my Stocks & Shares Investment balance updates once the funds are confirmed',
     ],
   },
   {
@@ -76,7 +72,7 @@ const SCENARIOS = [
       'When I select Stocks & Shares ISA',
       'And I select Deposit Instantly',
       'Then I am transferred to my bank to complete the deposit',
-      'And my Stocks and Shares Cash balance updates once the funds are confirmed',
+      'And my Stocks & Shares Cash balance updates once the funds are confirmed',
     ],
   },
 ]
@@ -151,8 +147,8 @@ const RISKS = [
 const STORY_FLOW = [
   {
     name: 'Refinement Session',
-    desc: 'The QE Should come prepared to these sessions and ensure that each story, by the end of refinement, is defined as follows:',
-    qualities: ['Clear', 'Testable', 'Complete', 'Bounded', 'Measurable', 'Independent', 'Output led', 'risk-aware'],
+    desc: 'The QE should come prepared to these sessions and ensure that each story, by the end of refinement, is defined as follows:',
+    qualities: ['Clear', 'Testable', 'Complete', 'Bounded', 'Measurable', 'Independent', 'Output led', 'Risk-aware'],
     note: 'In our case, we will also expect a clear Given > When > Then scenario that can be directly lifted into our automation where appropriate.',
   },
   {
@@ -192,7 +188,7 @@ function PIPlan() {
       <div className="tp-table-wrap" tabIndex={0} role="region" aria-label="PI plan chart">
         <div className="tp-pi-grid">
           <div className="tp-pi-corner" style={{ gridRow: 1, gridColumn: 1 }}>
-            Planning Increment (12 weeks)
+            Program Increment (12 weeks)
           </div>
           {PI_SPRINTS.map((s, i) => (
             <div
@@ -333,7 +329,7 @@ function ScopeChecklist() {
       <header className="tp-scope-head">
         <div>
           <p id="scope-title" className="tp-scope-title">Testing Scope Checklist</p>
-          <p className="tp-scope-sub">Complete when a story is brought into a sprint</p>
+          <p className="tp-scope-sub">Review during refinement for each story</p>
         </div>      </header>
 
       <div className="tp-scope-fields" aria-hidden="true">
@@ -422,7 +418,7 @@ const RETRO_COLUMNS = [
 const ENVIRONMENTS = [
   ['Local', 'Dev'],
   ['Main build', 'E1'],
-  ['QE', 'E2'],
+  ['RC', 'E2'],
   ['Production', 'E3'],
 ]
 
@@ -494,6 +490,20 @@ const ICONS = {
       <path d="M8 12.5l2.7 2.7L16 9.8" />
     </>,
   ),
+  recover: svg(
+    <>
+      <path d="M4 12a8 8 0 1 0 2.4-5.7" />
+      <path d="M4 4v4.5h4.5" />
+      <path d="M12 8v4l2.8 2" />
+    </>,
+  ),
+  shield: svg(
+    <>
+      <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" />
+      <path d="M12 8v4.5" />
+      <circle cx="12" cy="15.6" r="0.9" fill="currentColor" />
+    </>,
+  ),
   stack: svg(
     <>
       <path d="M12 3l9 4.5-9 4.5-9-4.5z" />
@@ -521,9 +531,9 @@ const PYRAMID = [
 
 const RCRCRC = [
   ['Recent', 'IBT is the new feature, so most risky'],
-  ['Core', 'We must ensure existing functionality, such as adding to collections, remains stable'],
+  ['Core', 'We must ensure existing functionality, such as Weekly Collection, remains stable'],
   ['Risk', 'Duplicated or failed transactions pose the biggest impact on the customer'],
-  ['Configuration sensitive', 'Our interactions with plaid/the customers bank are ultra sensitive'],
+  ['Configuration sensitive', 'Our interactions with Plaid/the customer’s bank are ultra sensitive'],
   ['Repaired', 'What have we recently updated, are we including this in our regression checks?'],
   ['Chronic', 'Look at our existing defect log and diagnose problem areas'],
 ]
@@ -667,12 +677,14 @@ function MoneyboxTestPlan() {
             out the project task, rather than dictating exactly how things would go.
           </p>
           <p>
-            However, as the brief has asked for actual examples, I will also include these in a sub section for each
+            However, as the brief has asked for actual examples, I will also include these in a subsection for each
             stage.
           </p>
           <aside className="blog-callout">
             <strong>AI Disclaimer:</strong> Yes, you got me, this site was constructed with a lot of AI help. However,
-            all of the content here has been hand written by myself with zero AI involvement.
+            all of the content has been handwritten by myself (with the exception of the risks table/test scope
+            checklist - I created the parameters and added some data, but asked AI to fill it in due to time
+            constraints).
           </aside>
         </section>
 
@@ -717,26 +729,26 @@ function MoneyboxTestPlan() {
             </figure>
             <h4 className="tp-subheading">User Stories</h4>
             <p>
-              After processing our example mapping board, its clear we have 2 main Epics here that we will focus on
-              for this exercise;
+              After processing our example mapping board, it&rsquo;s clear we have two main Epics here that we will focus on
+              for this exercise:
             </p>
             <div className="tp-stories">
               <div className="tp-story">
                 <p className="tp-story-label">Epic 1 · Lifetime ISA</p>
-                <p><strong>As a</strong> moneybox customer with an eligible account</p>
+                <p><strong>As a</strong> Moneybox customer with an eligible account</p>
                 <p><strong>I want</strong> to make a cash deposit via IBT to my Lifetime ISA</p>
                 <p><strong>So that</strong> I can instantly increase my cash balance</p>
               </div>
               <div className="tp-story">
-                <p className="tp-story-label">Epic 2 · Stocks and Shares</p>
-                <p><strong>As a</strong> moneybox customer with an eligible account</p>
-                <p><strong>I want</strong> to make a cash deposit via IBT to my Stocks and Shares Balance</p>
-                <p><strong>So that</strong> I can instantly increase my investment balance</p>
+                <p className="tp-story-label">Epic 2 · Stocks & Shares</p>
+                <p><strong>As a</strong> Moneybox customer with an eligible account</p>
+                <p><strong>I want</strong> to make a cash deposit via IBT to my Stocks &amp; Shares ISA</p>
+                <p><strong>So that</strong> I can instantly increase my Stocks &amp; Shares ISA balance</p>
               </div>
             </div>
             <p>
               From these, we can then create some BDD style Given/When/Then scenarios that we will evaluate our
-              delivery on. Agreeing these with the 3 amigos is incredibly important at this stage as it creates the
+              delivery on. Agreeing these with the Three Amigos is incredibly important at this stage as it creates the
               happy path scenarios that will constitute our Acceptance Criteria.
             </p>
             <p>
@@ -821,7 +833,7 @@ function MoneyboxTestPlan() {
             </p>
             <p>
               There are additional exercises that we can complete here when assessing risk. In particular, my two
-              favorites are the RCRCRC approach, and the Nightmare Headline game.
+              favourites are the RCRCRC approach, and the Nightmare Headline game.
             </p>
 
             <h4 className="tp-subheading">RCRCRC</h4>
@@ -846,9 +858,31 @@ function MoneyboxTestPlan() {
             <p>
               Once we have completed our risk assessment, we can create new stories to mitigate risks, add them to our
               regression checks, or take a variety of measures with no limit on the options available. For example, we
-              could identify that we need a production support channel with Plaid, and to agree on a SLA that they will
+              could identify that we need a production support channel with Plaid, and to agree on an SLA that they will
               respond to issues within a certain timeframe.
             </p>
+            <figure className="tp-drill" aria-label="Note: Disaster Recovery and tabletop exercises">
+              <p className="tp-drill-text">
+                <strong>Note:</strong> Regular Disaster Recovery exercises are also a good idea, and tabletop
+                activities simulating attacks or infrastructure failure are recommended if not already handled by a
+                security team.
+              </p>
+              <div className="tp-drill-tiles" aria-hidden="true">
+                <div className="tp-drill-tile">
+                  <span className="tp-drill-icon">{ICONS.recover}</span>
+                  <span className="tp-drill-name">Disaster Recovery</span>
+                  <span className="tp-drill-sub">Regular exercises</span>
+                </div>
+                <div className="tp-drill-tile">
+                  <span className="tp-drill-icon">{ICONS.shield}</span>
+                  <span className="tp-drill-name">Tabletop activities</span>
+                  <span className="tp-flow-parts">
+                    <span className="tp-chip">Attacks</span>
+                    <span className="tp-chip">Infrastructure failure</span>
+                  </span>
+                </div>
+              </div>
+            </figure>
           </Example>
         </section>
 
@@ -857,7 +891,7 @@ function MoneyboxTestPlan() {
           <Heading id="testing" />
           <p>
             Now that we have an understanding of the project and its biggest risks, we look to establish how we are
-            going to carry out the work, with both 3 amigos sessions and internal QE sessions, as appropriate.
+            going to carry out the work, with both Three Amigos sessions and internal QE sessions, as appropriate.
           </p>
           <p>This includes, but is not limited to;</p>
           <ul>
@@ -902,9 +936,10 @@ function MoneyboxTestPlan() {
             <ScopeChecklist />
             <p>Once the above is complete, the story can be moved into the <strong>To Do</strong> section of the following:</p>
 
+            <h4 className="tp-subheading">Story Flow</h4>
             <ul className="tp-stats" aria-label="Sprint cadence">
               <li><strong>2 Week</strong> Sprints</li>
-              <li><strong>5 Sprints</strong> per PI (Planning Increment)</li>
+              <li><strong>5 Sprints</strong> per PI (Program Increment)</li>
               <li><strong>1 Sprint</strong> for Innovation at end of PI</li>
               <li><strong>Daily</strong> 15-30 minute standup</li>
             </ul>
@@ -920,10 +955,20 @@ function MoneyboxTestPlan() {
             </ol>
             <PIPlan />
             <p>
-              It should be noted that whilst the Investment Operations team (our UAT in this project) have said that they need 1.5 weeks of time,
-              our work is broken down into smaller user stories, and would preferably involve UAT through development
-              rather than in one large chunk at the end. However, if this is a constraint, we can simply assign one
-              sprint at the end, with the Innovation sprint acting as contingency.
+              It&rsquo;s worth noting that although the Investment Operations (IO) team, who will be carrying out UAT
+              for this project, have indicated that they require 1.5 weeks for testing, our work is broken down into
+              smaller user stories. Ideally, we would involve UAT throughout development, allowing testing and feedback
+              to happen incrementally rather than in one large phase at the end.
+            </p>
+            <p>
+              However, if this is a constraint for the IO team, we could allocate a dedicated sprint at the end of
+              development for UAT, with the Innovation sprint acting as contingency.
+            </p>
+            <p>
+              We also need clarification on the IO team&rsquo;s test environment and integrations. Are they able to
+              carry out testing outside of production, or is production the only available environment? If testing is
+              only possible in production, this would mean either allocating a sprint after release to complete UAT or,
+              preferably, adopting an incremental release approach to allow testing to take place progressively.
             </p>
             <p>Additional items to consider:</p>
             <ul className="tp-qualities tp-considerations">
@@ -952,6 +997,10 @@ function MoneyboxTestPlan() {
                 </li>
               ))}
             </ol>
+            <p className="tp-footnote">
+              <strong>Note:</strong> A UAT environment for the IO team is still to be confirmed (see the UAT
+              environment question above).
+            </p>
 
             <h4 className="tp-subheading">Tech Stack</h4>
             <p>
@@ -971,7 +1020,7 @@ function MoneyboxTestPlan() {
             </div>
             <p>
               The below is a realistic tech stack based on our needs. However, we need to be flexible and make sure we
-              are choosing tools based on both the need for them and the team&rsquo;s ability to use them
+              are choosing tools based on both the need for them and the team&rsquo;s ability to use them.
             </p>
             <ul className="tp-tools">
               {TOOLS.map((t) => (
@@ -985,7 +1034,7 @@ function MoneyboxTestPlan() {
 
             <h4 className="tp-subheading">Regression</h4>
             <p>
-              Our key scenarios should be automated, and run on each release to the main branch using tags (
+              Our key scenarios should be automated, and run on each merge to the main branch using tags (
               <code className="tp-tag">@smoke</code>, for example). We can then run our full suite when we release (
               <code className="tp-tag">@regression</code>). We can also break tests down into their components (
               <code className="tp-tag">@login</code>, <code className="tp-tag">@balance</code> etc). We can be flexible
@@ -1013,7 +1062,7 @@ function MoneyboxTestPlan() {
               <figcaption>Test pyramid for the IBT deposit project</figcaption>
             </figure>
 
-            <h4 className="tp-subheading">Exploratory sessions</h4>
+            <h4 className="tp-subheading">Exploratory Sessions</h4>
             <p>
               Each release should have at least one Exploratory session associated with it, with representation from
               the entire team ideally.
@@ -1053,7 +1102,7 @@ function MoneyboxTestPlan() {
           <p>In this stage we look at what we need to do now that code has been released. Primarily;</p>
           <ul>
             <li>
-              <strong>Release Retrospectives:</strong> What went well, what didn&rsquo;t go well, how we can improve*
+              <strong>Release Retrospectives</strong> - what went well, what didn&rsquo;t go well, how we can improve*
             </li>
             <li><strong>Monitoring</strong> - how do we track real performance</li>
             <li><strong>Bugs</strong> - how do we process, track, fix and learn from defects.</li>
@@ -1099,7 +1148,7 @@ function MoneyboxTestPlan() {
             <h4 className="tp-subheading">Monitoring</h4>
             <p>
               We would need constant cloud monitoring alongside Firebase tools such as Performance Monitoring so that
-              we can feedback real world data into our future testing and development.
+              we can feed back real-world data into our future testing and development.
             </p>
             <p>
               Alerts should be set up so that spikes in failures are brought to the attention of our dev team, or the
@@ -1176,7 +1225,7 @@ function MoneyboxTestPlan() {
         <section>
           <Heading id="conclusion" />
           <p>
-            By taking this three stage approach, I believe you create a living test framework that will be
+            By taking this three-stage approach, I believe you create a living test framework that will be
             successfully adhered to not by forced reference to documentation, but by the natural actions of those
             who created it.
           </p>
