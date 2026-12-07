@@ -737,7 +737,7 @@ function MoneyboxTestPlan() {
                 <p className="tp-story-label">Epic 1 · Lifetime ISA</p>
                 <p><strong>As a</strong> Moneybox customer with an eligible account</p>
                 <p><strong>I want</strong> to make a cash deposit via IBT to my Lifetime ISA</p>
-                <p><strong>So that</strong> I can instantly increase my cash balance</p>
+                <p><strong>So that</strong> I can instantly increase my Lifetime ISA Cash balance</p>
               </div>
               <div className="tp-story">
                 <p className="tp-story-label">Epic 2 · Stocks & Shares</p>
