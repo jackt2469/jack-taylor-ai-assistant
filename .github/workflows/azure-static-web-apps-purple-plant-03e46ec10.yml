@@ -9,10 +9,12 @@ on:
     types: [opened, synchronize, reopened, closed]
     branches:
       - main
+  # Manual run: the only trigger that calls the paid LLM tests
+  workflow_dispatch:
 
 jobs:
   build_and_deploy_job:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-${{ github.ref }}
@@ -47,12 +49,13 @@ jobs:
       - name: Restore QE dashboard history from live site
         run: |
           mkdir -p "$REPORT_DIR"
-          curl -fsS "$LIVE_SITE_URL/reports/history.json" -o "$REPORT_DIR/history.json" \
+          curl -fsS --retry 3 "$LIVE_SITE_URL/reports/history.json" -o "$REPORT_DIR/history.json" \
             || echo '[]' > "$REPORT_DIR/history.json"
 
+      # Costs OpenAI credits, so manual only: Actions > this workflow > Run workflow
       - name: LLM behaviour tests (results feed the QE dashboard)
         id: llm_tests
-        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        if: github.event_name == 'workflow_dispatch'
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -60,14 +63,19 @@ jobs:
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
         run: pytest -m llm -p no:warnings -rf
 
-      - name: Fall back to previous report if the run produced none
+      - name: Reuse previous report if the tests were skipped or produced none
+        env:
+          LLM_OUTCOME: ${{ steps.llm_tests.outcome }}
         run: |
           if [ ! -f "$REPORT_DIR/latest.json" ]; then
-            echo "No new report - reusing the live one, marked stale"
+            # Only a run that was attempted and failed makes the report stale;
+            # an ordinary deploy skips the tests and keeps the report as it is
+            if [ "$LLM_OUTCOME" = "skipped" ]; then filter='.'; else filter='.stale = true'; fi
+            echo "No new report (LLM tests: $LLM_OUTCOME) - reusing the live one"
             # Write to a temp file first: bad JSON must never leave an empty
             # report behind or fail the step and block the deploy
-            if curl -fsS "$LIVE_SITE_URL/reports/latest.json" -o /tmp/latest.json \
-              && jq '.stale = true' /tmp/latest.json > /tmp/stale.json; then
+            if curl -fsS --retry 3 "$LIVE_SITE_URL/reports/latest.json" -o /tmp/latest.json \
+              && jq "$filter" /tmp/latest.json > /tmp/stale.json; then
               mv /tmp/stale.json "$REPORT_DIR/latest.json"
             else
               echo "No usable previous report - the dashboard will show 'No report yet'"
