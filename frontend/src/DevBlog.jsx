@@ -68,7 +68,7 @@ function PipelineDiagram() {
     { title: 'git push', sub: 'main or PR' },
     { title: 'Unit tests', sub: 'offline · blocks deploy', tone: 'accent' },
     { title: 'Restore history', sub: 'from live site' },
-    { title: 'LLM tests', sub: '34 live cases', tone: 'accent' },
+    { title: 'LLM tests', sub: '34 cases · manual runs', tone: 'accent' },
     { title: 'Report JSON', sub: 'latest + history' },
     { title: 'Deploy', sub: 'Azure SWA' },
   ]
@@ -78,7 +78,7 @@ function PipelineDiagram() {
         <svg viewBox="0 0 760 190" role="img" aria-labelledby="pipe-title">
           <title id="pipe-title">
             Pipeline: a push runs offline unit tests, restores dashboard history from the live site, runs the live LLM
-            tests, writes the report JSON, then deploys the site with the new QE Dashboard data.
+            tests if started manually, writes the report JSON, then deploys the site with the QE Dashboard data.
           </title>
           <ArrowDefs />
           {steps.map((s, i) => {
@@ -96,8 +96,8 @@ function PipelineDiagram() {
         </svg>
       </div>
       <figcaption>
-        Every push re-tests the bot before the site goes live. Unit test failures stop the deploy; LLM failures are
-        published to the dashboard instead.
+        Every push runs the unit tests, and a failure stops the deploy. The live LLM tests cost API credits, so they
+        run on demand, and their failures are published to the dashboard instead.
       </figcaption>
     </figure>
   )
@@ -272,8 +272,8 @@ function DevBlog() {
         <h2>From tests to dashboard</h2>
         <p>
           Results feed the <a href="/qe-dashboard">QE Dashboard</a> automatically. I added the tests to the existing
-          deploy pipeline rather than a separate job, so every version of the site ships with a report on the
-          chatbot code in that exact commit.
+          deploy pipeline rather than a separate job. They run on demand to control API costs, and each report
+          records the commit it tested. Deploys in between keep the latest report.
         </p>
         <p>
           One caveat I&rsquo;m upfront about: the API container is deployed separately from the site, so the

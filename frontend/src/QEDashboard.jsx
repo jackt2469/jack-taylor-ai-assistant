@@ -186,7 +186,7 @@ function QEDashboard() {
           </div>
           <h1>QE Dashboard</h1>
           <p className="qe-sub">
-            Deterministic LLM test results for the ChatCV-T assistant, run on every deploy.
+            Deterministic LLM test results for the ChatCV-T assistant, run on demand from the CI pipeline.
           </p>
         </header>
 
