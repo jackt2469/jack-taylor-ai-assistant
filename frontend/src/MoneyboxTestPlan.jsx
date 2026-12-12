@@ -644,6 +644,9 @@ function MoneyboxTestPlan() {
     <main className="blog-page mb-page">
       <nav className="blog-nav">
         <a href="/">← Chat</a>
+        <a className="mb-nav-cta" href="/moneybox-implementation">
+          Implementation →
+        </a>
       </nav>
 
       <article className="blog-article tp-article">

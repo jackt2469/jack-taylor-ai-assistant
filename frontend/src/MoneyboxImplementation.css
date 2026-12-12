@@ -1,0 +1,318 @@
+/* Moneybox implementation overview. Builds on DevBlog.css + MoneyboxTestPlan.css (the .mb-page theme);
+   only the pieces the test plan doesn't already have live here, prefixed im-. */
+
+/* Quick links */
+.im-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 20px 0 16px;
+  padding: 0 !important;
+}
+
+.im-links li {
+  margin: 0;
+}
+
+.mb-page .im-links a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--mb-aqua);
+  color: var(--mb-ink);
+  text-decoration: none;
+  line-height: 1.3;
+  transition: background 0.15s ease;
+}
+
+.mb-page .im-links a:hover {
+  background: var(--mb-aqua-hi);
+  color: var(--mb-ink);
+}
+
+.im-link-label {
+  font-weight: 600;
+}
+
+.im-link-note {
+  font-size: 0.8rem;
+  color: var(--mb-ink-2);
+}
+
+/* Headline numbers */
+.im-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 0 !important;
+}
+
+.im-stats li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--mb-mist);
+}
+
+.im-stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--mb-aqua-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.im-stat-label {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--mb-ink-2);
+}
+
+/* Architecture: the plan's flow nodes, with room for the arrows between them */
+.mb-page .im-arch .tp-flow-node {
+  max-width: 520px;
+  margin: 0 0 34px;
+}
+
+.mb-page .im-arch .tp-flow-node:last-child {
+  margin-bottom: 0;
+}
+
+/* Environments */
+.im-envs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0 !important;
+}
+
+.im-envs li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px dashed var(--mb-line);
+  line-height: 1.3;
+}
+
+.im-envs li.im-env-live {
+  border: 1.5px solid var(--mb-aqua);
+}
+
+.im-env-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.im-env-status {
+  font-size: 0.8rem;
+  color: var(--mb-muted);
+}
+
+.im-env-live .im-env-status {
+  color: var(--mb-aqua-deep);
+  font-weight: 600;
+}
+
+/* Tables */
+.im-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.im-table th,
+.im-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--mb-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.im-table thead th {
+  background: var(--mb-mist-2);
+  color: var(--mb-ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.im-table tbody th {
+  font-weight: 600;
+  color: var(--mb-ink);
+  min-width: 140px;
+}
+
+.im-table tbody tr:last-child th,
+.im-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.im-nowrap {
+  white-space: nowrap;
+}
+
+.im-table tr.im-star th,
+.im-table tr.im-star td {
+  background: var(--mb-aqua-xl);
+}
+
+.im-status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.im-status-done {
+  background: var(--mb-aqua);
+  color: var(--mb-ink);
+}
+
+.im-status-partial {
+  background: #fff1d6;
+  color: #7a5200;
+}
+
+.im-status-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--mb-muted);
+  white-space: nowrap;
+}
+
+/* Risks */
+.im-risks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.im-risk {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--mb-mist);
+}
+
+.mb-page .im-risk h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.im-risk ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.im-risk li {
+  margin: 0 0 4px;
+}
+
+.im-risk-gap {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: #7a5200;
+}
+
+/* Pipeline */
+.im-pipeline {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 26px;
+  margin: 20px 0 16px;
+  padding: 0 !important;
+}
+
+.im-pipeline li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid var(--mb-aqua);
+  line-height: 1.25;
+}
+
+.im-pipeline li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mb-aqua-deep);
+  font-weight: 700;
+}
+
+.im-pipeline li.im-pipe-off {
+  border-style: dashed;
+  border-color: var(--mb-line);
+}
+
+
+.im-pipe-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.im-pipe-detail {
+  font-size: 0.78rem;
+  color: var(--mb-muted);
+}
+
+.mb-page .im-pipe-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--mb-deep);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Next steps */
+.im-next li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 700px) {
+  .im-links,
+  .im-stats,
+  .im-envs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .im-risks {
+    grid-template-columns: 1fr;
+  }
+}
