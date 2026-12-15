@@ -69,11 +69,16 @@ const PLAN_VS_BUILT = [
     plan: 'Appium for mobile UI and end-to-end',
     built: (
       <>
-        Appium + WebdriverIO + Cucumber, page objects, on an Android emulator in CI.{' '}
+        Appium + WebdriverIO + Cucumber, page objects, on Android emulators in CI: one per merge, four per release.{' '}
         <a href={tree('tests/e2e')}>tests/e2e</a>
       </>
     ),
     status: 'done',
+  },
+  {
+    plan: 'Real devices through a device cloud (Sauce Labs or BrowserStack)',
+    built: 'Not yet: emulators only. It comes once there is an iOS app to test; see Gaps and Next Steps.',
+    status: 'todo',
   },
   {
     plan: 'Playwright for API functional testing',
@@ -117,7 +122,7 @@ const PLAN_VS_BUILT = [
   },
   {
     plan: '@smoke on every merge, @regression on release',
-    built: 'Appium @smoke runs on every merge; @regression and E2 can be chosen when running it by hand.',
+    built: 'Appium @smoke runs on every merge; @regression runs on every release across four Android emulators, from Android 8 to 17. Any tags, and E2, can also be chosen by hand.',
     status: 'done',
   },
   {
@@ -302,7 +307,7 @@ const NEXT = [
   { item: 'Alerting on the monitoring', why: 'closing the plan’s monitoring loop' },
 ]
 
-const STATUS_LABEL = { done: 'Done', partial: 'Partly' }
+const STATUS_LABEL = { done: 'Done', partial: 'Partly', todo: 'Not yet' }
 
 function Heading({ id }) {
   const s = SECTIONS.find((x) => x.id === id)

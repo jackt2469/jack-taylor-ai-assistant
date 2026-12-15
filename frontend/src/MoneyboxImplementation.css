@@ -387,3 +387,8 @@
   .im-screens a { transition: none; }
   .im-screens a:hover, .im-screens a:focus-visible { transform: none; }
 }
+
+.im-status-todo {
+  background: var(--mb-mist-2);
+  color: var(--mb-ink-2);
+}

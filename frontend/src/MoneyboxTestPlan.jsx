@@ -140,7 +140,7 @@ const RISKS = [
     rto: 'Low',
     causes: 'Deep link misconfiguration, bank app not installed (web fallback), OS or bank app updates',
     mitigation:
-      'Device matrix testing across iOS/Android with native and web bank flows, deep link monitoring, balance refresh on app resume',
+      'Device matrix testing across iOS/Android on real devices (a device cloud such as Sauce Labs or BrowserStack) with native and web bank flows, deep link monitoring, balance refresh on app resume',
   },
 ]
 
@@ -287,7 +287,7 @@ const SCOPE_CHECKS = [
       'Network changes (Wi-Fi ⇄ mobile data), poor / no connectivity',
       'Deep links / return from Plaid to the correct screen',
       'Error handling and user messaging on mobile',
-      'UI and layout on common device sizes',
+      'UI and layout on common device sizes, on real devices through a device cloud',
       'App permissions (if applicable, e.g. notifications)',
       'Session handling (e.g. app timeout and re-authentication)',
       'Accessibility on mobile (e.g. screen reader, dynamic text size)',
@@ -442,6 +442,11 @@ const svg = (children) => (
 )
 
 const ICONS = {
+  cloud: svg(
+    <>
+      <path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7 18.5z" />
+    </>,
+  ),
   phone: svg(
     <>
       <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
@@ -522,6 +527,7 @@ const ICONS = {
 
 const TOOLS = [
   { name: 'Appium', use: 'Mobile UI and end-to-end.', icon: ICONS.phone },
+  { name: 'Sauce Labs or BrowserStack', use: 'Real iOS and Android devices in the cloud.', icon: ICONS.cloud },
   { name: 'Playwright API', use: 'Endpoint functional testing.', icon: ICONS.api },
   { name: 'k6', use: 'Performance and load testing.', icon: ICONS.gauge },
   { name: 'Firebase Emulator Suite', use: 'Local integration testing.', icon: ICONS.stack },
@@ -530,7 +536,7 @@ const TOOLS = [
 // Top of the pyramid first
 const PYRAMID = [
   { name: 'UAT and Exploratory', detail: 'IO team E2E, exploratory sessions' },
-  { name: 'Mobile UI E2E', detail: 'Appium · @smoke, @regression' },
+  { name: 'Mobile UI E2E', detail: 'Appium · @smoke on emulators, @regression on real devices (device cloud)' },
   { name: 'API and contract', detail: 'Playwright API · Plaid contract tests' },
   { name: 'Integration', detail: 'Firebase Emulator Suite, run locally' },
   { name: 'Unit', detail: 'Written by engineers alongside the code' },
@@ -1041,6 +1047,16 @@ function MoneyboxTestPlan() {
                 </li>
               ))}
             </ul>
+            <p>
+              <strong>Do we need real world devices?</strong> Probably, yes. Emulators and simulators are fast and cheap
+              enough to run on every merge, but they can&rsquo;t show real performance, manufacturer differences or the
+              jump out to a bank app and back. Rather than buy and maintain a device lab, we would most likely use a
+              cloud service such as <strong>Sauce Labs</strong> or <strong>BrowserStack</strong>, which run the same
+              Appium tests on real iOS and Android devices. We would pick the device matrix from our analytics: the most
+              used devices, OS versions and screen sizes, plus our oldest supported OS. A few in-house phones with real
+              banking apps installed would still help with the return-to-app risk, since cloud devices won&rsquo;t have
+              customers&rsquo; bank apps signed in.
+            </p>
 
             <h4 className="tp-subheading">Regression</h4>
             <p>
@@ -1048,8 +1064,10 @@ function MoneyboxTestPlan() {
               <code className="tp-tag">@smoke</code>, for example). We can then run our full suite when we release (
               <code className="tp-tag">@regression</code>). We can also break tests down into their components (
               <code className="tp-tag">@login</code>, <code className="tp-tag">@balance</code> etc). We can be flexible
-              here, and if our suite is lightweight enough, we can run full tests more often. Performance benchmarks
-              should also be recorded and reported for each release.
+              here, and if our suite is lightweight enough, we can run full tests more often.{' '}
+              <code className="tp-tag">@smoke</code> runs on emulators and simulators in the pipeline, for fast
+              feedback; <code className="tp-tag">@regression</code> runs on real devices in the device cloud, across
+              our device matrix. Performance benchmarks should also be recorded and reported for each release.
             </p>
             <aside className="tp-info" aria-label="Information: third-party testability">
               <span className="tp-info-icon" aria-hidden="true">{ICONS.info}</span>
