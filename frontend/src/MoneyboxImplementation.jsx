@@ -168,8 +168,9 @@ const RISKS = [
       'Device tests: return deep link parsing',
       'Unit: lost deep links and returning to the app',
       'UI: the full journey, app → Chrome → bank → back to the app',
+      'UI at each release: @regression on four emulators, Android 8 to 17, small to large screens',
     ],
-    gap: 'One Android emulator only: no device matrix or iOS',
+    gap: 'Android emulators only: no iOS, real hardware or real bank apps',
   },
 ]
 
@@ -202,8 +203,8 @@ const LAYERS = [
     name: 'UI',
     tool: 'Appium + WebdriverIO + Cucumber',
     count: '8 scenarios',
-    proves: 'The customer’s journey on a real Android device',
-    when: 'PRs that touch the app, and pipeline step 4',
+    proves: 'The customer’s journey on Android emulators: one device per merge, four at each release',
+    when: 'PRs that touch the app, pipeline step 4, and every release (@regression, device matrix)',
     link: workflow('e2e.yml'),
   },
   {
@@ -245,7 +246,7 @@ const REPORTS = [
   },
   {
     name: 'UI test report',
-    where: 'Artifact ui-test-report-e1: HTML report, failure screenshots, Appium log',
+    where: 'Artifacts ui-test-report-e1-<device>, one per device: HTML report, failure screenshots, Appium log',
     href: workflow('e1-pipeline.yml'),
   },
   {
@@ -273,7 +274,18 @@ const NEXT = [
   { item: 'Unit tests in CI', why: 'as step 0, the bottom of the pyramid' },
   { item: 'E2 and promotion from a green E1', why: 'then @regression against the release candidate' },
   { item: 'k6 spike test on POST /deposits', why: 'the plan’s Nightmare Headline: a sudden rush of deposits' },
-  { item: 'Device matrix and iOS', why: 'the return-to-app risk needs real devices and bank apps' },
+  {
+    item: 'An iOS app and its test layer',
+    why: 'multi-platform testing needs an iOS build and iOS page objects first; no device cloud can test an app that doesn’t exist',
+  },
+  {
+    item: 'A device cloud such as Sauce Labs or BrowserStack',
+    why: '@regression on real iOS and Android hardware, answering the plan’s “Do we need real world devices?”',
+  },
+  {
+    item: 'Real bank apps on a few in-house phones',
+    why: 'the return-to-app risk, which neither emulators nor a device cloud fully cover; or Plaid’s sandbox and the IO team’s UAT',
+  },
   { item: 'Alerting on the monitoring', why: 'closing the plan’s monitoring loop' },
 ]
 
@@ -568,6 +580,16 @@ function MoneyboxImplementation() {
         <section>
           <Heading id="next" />
           <p>What I would do next, in order. Each one comes straight from the plan.</p>
+          <aside className="blog-callout">
+            <strong>Done since: the device matrix.</strong> Every release now runs{' '}
+            <code className="tp-tag">@regression</code> on four Android emulators, from the app&rsquo;s minimum
+            version (Android 8, small screen) to its target (Android 17, large screen), one after another so they
+            don&rsquo;t share E1&rsquo;s test data. Merges still run <code className="tp-tag">@smoke</code> on one
+            Pixel 6 to stay fast. A device cloud would be the next step, but it isn&rsquo;t the whole answer to
+            multi-platform testing: there is no iOS app yet, and cloud devices don&rsquo;t have real customer bank
+            apps signed in.{' '}
+            <a href={workflow('e2e.yml')}>The e2e workflow</a>
+          </aside>
           <ol className="im-next">
             {NEXT.map((n) => (
               <li key={n.item}>
