@@ -114,7 +114,7 @@ const RISKS = [
     systems: 'Plaid, Front End, Back End',
     historic: 'Low',
     reputational: 'Medium',
-    technical: 'Medium',
+    technical: 'High',
     rto: 'High',
     causes: 'Provider outage, timeout, app closed',
     mitigation:
