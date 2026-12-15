@@ -35,6 +35,19 @@ const STATS = [
   { value: '6', label: 'real bugs found by testing' },
 ]
 
+// Screenshots of BDD scenario 3 on E1 (Android 17 emulator, the E1 build), in journey order.
+const APP_SCREENS = [
+  { file: '01-login', caption: 'Sign in as a test customer', alt: 'Login screen with email and password, signing in to E1' },
+  { file: '02-home', caption: 'Home: total value, accounts and Add money', alt: 'Home screen showing a total value of £8,072.80, a Lifetime ISA and a Stocks & Shares ISA' },
+  { file: '03-choose-account', caption: 'Choose the account', alt: 'Choose account sheet listing the Lifetime ISA and the Stocks & Shares ISA' },
+  { file: '04-destination', caption: 'S&S ISA only: cash or investments (default: cash)', alt: 'Depositing to sheet with Investment allocation and Available cash options' },
+  { file: '05-amount', caption: 'Enter the amount on the keypad', alt: 'Add money screen with £200 entered for the Stocks & Shares ISA, Investment allocation' },
+  { file: '06-method', caption: 'Instant bank transfer or next collection', alt: 'Choose a deposit method sheet: Deposit instantly or Add to my next collection' },
+  { file: '07-bank', caption: 'Approve at the bank (the mock stands in for Plaid)', alt: 'Mock Bank page in Chrome asking to approve a £200.00 payment to MB-Demo' },
+  { file: '08-processing', caption: 'Back in the app by deep link: £200 processing', alt: 'Home screen with £200.00 processing pills and a confirmation message' },
+  { file: '09-cleared', caption: 'Cleared: investments £4,272.80 → £4,472.80', alt: 'Home screen after clearing: investments £4,472.80 and the deposit marked Completed' },
+]
+
 const ARCHITECTURE = [
   { name: 'MB-Demo Android app', parts: ['Kotlin', 'Jetpack Compose'] },
   { name: 'Firebase Auth', parts: ['Sign-in', 'ID token'] },
@@ -56,11 +69,16 @@ const PLAN_VS_BUILT = [
     plan: 'Appium for mobile UI and end-to-end',
     built: (
       <>
-        Appium + WebdriverIO + Cucumber, page objects, on an Android emulator in CI.{' '}
+        Appium + WebdriverIO + Cucumber, page objects, on Android emulators in CI: one per merge, four per release.{' '}
         <a href={tree('tests/e2e')}>tests/e2e</a>
       </>
     ),
     status: 'done',
+  },
+  {
+    plan: 'Real devices through a device cloud (Sauce Labs or BrowserStack)',
+    built: 'Not yet: emulators only. It comes once there is an iOS app to test; see Gaps and Next Steps.',
+    status: 'todo',
   },
   {
     plan: 'Playwright for API functional testing',
@@ -104,7 +122,7 @@ const PLAN_VS_BUILT = [
   },
   {
     plan: '@smoke on every merge, @regression on release',
-    built: 'Appium @smoke runs on every merge; @regression and E2 can be chosen when running it by hand.',
+    built: 'Appium @smoke runs on every merge; @regression runs on every release across four Android emulators, from Android 8 to 17. Any tags, and E2, can also be chosen by hand.',
     status: 'done',
   },
   {
@@ -289,7 +307,7 @@ const NEXT = [
   { item: 'Alerting on the monitoring', why: 'closing the plan’s monitoring loop' },
 ]
 
-const STATUS_LABEL = { done: 'Done', partial: 'Partly' }
+const STATUS_LABEL = { done: 'Done', partial: 'Partly', todo: 'Not yet' }
 
 function Heading({ id }) {
   const s = SECTIONS.find((x) => x.id === id)
@@ -387,6 +405,27 @@ function MoneyboxImplementation() {
             money or banks are involved. Three test customers cover the eligible, not-eligible and nearly-at-allowance
             cases.
           </p>
+          <h4 className="tp-subheading">The app, step by step</h4>
+          <p>
+            BDD scenario 3 on E1: £200 by instant bank transfer into the Stocks &amp; Shares ISA&rsquo;s investment
+            allocation. Scroll sideways; select a screen to open it full size.
+          </p>
+          <ol className="im-screens" aria-label="The Add Money journey, screen by screen">
+            {APP_SCREENS.map((s, i) => (
+              <li key={s.file}>
+                <figure>
+                  <a href={`/moneybox/app/${s.file}.jpg`} target="_blank" rel="noreferrer">
+                    <img src={`/moneybox/app/${s.file}.jpg`} alt={s.alt} width="540" height="1200" loading="lazy" />
+                  </a>
+                  <figcaption>
+                    <span className="im-screen-step">{i + 1}</span>
+                    {s.caption}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ol>
+          <h4 className="tp-subheading">How a deposit flows through the system</h4>
           <ol className="tp-flow im-arch" aria-label="How a deposit flows through the system">
             {ARCHITECTURE.map((n, i) => (
               <li key={n.name} className="tp-flow-node">
