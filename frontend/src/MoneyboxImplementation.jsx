@@ -10,7 +10,7 @@ const workflow = (file) => `${REPO}/actions/workflows/${file}`
 
 const SECTIONS = [
   { id: 'overview', title: 'Overview' },
-  { id: 'what-i-built', num: '1', title: 'What I Built' },
+  { id: 'what-i-built', num: '1', title: 'Demo App' },
   { id: 'plan-vs-built', num: '2', title: 'The Plan, Implemented' },
   { id: 'risks', num: '3', title: 'Risks Covered' },
   { id: 'layers', num: '4', title: 'Test Layers' },
